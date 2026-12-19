@@ -1,0 +1,19 @@
+{
+  "twin": 19.0,
+  "pitch": 14.0,
+  "fly": 17.0,
+  "aerial": 16.0,
+  "pan": 8.708,
+  "trail": 10.0,
+  "cuts": 15.0,
+  "light": 12.0,
+  "lines": 14.0,
+  "detectores": 7.0,
+  "fusion": 12.0,
+  "corner": 15.5,
+  "sim": 17.0,
+  "boxes": 8.0,
+  "posefield": 15.0,
+  "pose": 17.0,
+  "plantilla": 17.0
+}

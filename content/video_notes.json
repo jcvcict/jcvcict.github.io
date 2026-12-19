@@ -1,0 +1,181 @@
+{
+  "intro_seconds": 2,
+  "freeze_seconds": 3,
+  "outro_seconds": 3,
+  "source_labels_en": {
+    "twin": "Cenital = Top-down view · Cámara del balón = Ball camera",
+    "pitch": "Vista oblicua = Oblique view · Apoyos = Foot points",
+    "fly": "Paneo = Pan · Zoom progresivo = Progressive zoom · Centro fijo = Fixed centre",
+    "aerial": "Detrás de portería = Behind goal · Cenital = Top-down view",
+    "pan": "Mapa de SLAM = SLAM map · Vista cenital = Top-down view",
+    "trail": "Posiciones = Positions · Punto = Point · Pie aproximado = Approximate foot point",
+    "cuts": "Corte a primer plano = Close-up cut · Sin ancla = No anchor",
+    "light": "Estudio de partido = Match study",
+    "lines": "Pintura visible = Visible markings · Píxeles falsos = False pixels",
+    "detectores": "Disputa / salida = Challenge / exit · Candidatos = Candidates",
+    "fusion": "Candidatos = Candidates · Preselección = Preselection",
+    "corner": "Cenital = Top-down · Perfil 3D = 3D profile · Primer palo = Near post",
+    "sim": "Vista cenital = Top-down view · Equipo A / B = Team A / B",
+    "boxes": "Posiciones 2D = 2D positions · Pie aproximado = Approximate foot point",
+    "posefield": "Blanco = Motion · Verde = Torso · Cian = Head",
+    "pose": "Referencia = Reference · Última pose fija = Last pose held · Modelo WP07 = WP07 model",
+    "plantilla": "Media = Rating · Coste = Cost · Química = Chemistry"
+  },
+  "focus": {
+    "twin": [0.04, 0.53, 0.32, 0.94],
+    "pitch": [0.52, 0.12, 0.98, 0.88],
+    "fly": [0.04, 0.12, 0.53, 0.92],
+    "aerial": [0.60, 0.14, 0.99, 0.91],
+    "pan": [0.62, 0.13, 0.99, 0.91],
+    "trail": [0.23, 0.13, 0.65, 0.70],
+    "cuts": [0.70, 0.14, 0.99, 0.86],
+    "light": [0.10, 0.26, 0.92, 0.89],
+    "lines": [0.50, 0.12, 0.99, 0.50],
+    "detectores": [0.04, 0.10, 0.49, 0.50],
+    "fusion": [0.52, 0.10, 0.98, 0.85],
+    "corner": [0.51, 0.19, 0.99, 0.90],
+    "sim": [0.77, 0.15, 0.99, 0.90],
+    "boxes": [0.18, 0.16, 0.64, 0.70],
+    "posefield": [0.66, 0.45, 0.99, 0.94],
+    "pose": [0.34, 0.32, 0.96, 0.86],
+    "plantilla": [0.51, 0.12, 0.98, 0.87]
+  },
+  "clips": {
+    "twin": [
+      "Compara al jugador en la retransmisión y en el mapa.",
+      "Compare the player in the broadcast and on the map.",
+      "Si gira la cámara, una posición fija debe seguir fija en el mapa.",
+      "When the camera turns, a stationary position should remain fixed on the map.",
+      "El mapa depende de la calibración y de las referencias visibles.",
+      "The map depends on calibration and visible reference points."
+    ],
+    "pitch": [
+      "Observa el borde irregular del mosaico del campo.",
+      "Watch the irregular edge of the pitch mosaic.",
+      "El borde delimita las zonas con imagen disponible.",
+      "The edge marks the areas for which imagery is available.",
+      "La vista oblicua no permite medir la altura del balón.",
+      "The oblique view cannot measure the ball's height."
+    ],
+    "fly": [
+      "Sigue el paneo y el acercamiento sobre el mosaico.",
+      "Follow the pan and zoom across the mosaic.",
+      "El movimiento revela huecos en la cobertura de imagen.",
+      "The movement exposes gaps in image coverage.",
+      "Las zonas sin imagen siguen sin reconstruir.",
+      "Areas without imagery remain unreconstructed."
+    ],
+    "aerial": [
+      "Compara las vistas del simulador con la nube reconstruida.",
+      "Compare the simulator views with the reconstructed point cloud.",
+      "Las posiciones del simulador sirven de referencia para la jugada.",
+      "Simulator positions provide a reference for the play.",
+      "La nube reconstruida no tiene escala métrica.",
+      "The reconstructed point cloud has no metric scale."
+    ],
+    "pan": [
+      "Fíjate en el punto de penalti durante el barrido.",
+      "Watch the penalty spot during the camera pan.",
+      "La marca se desplaza en pantalla mientras el mapa permanece fijo.",
+      "The mark moves on screen while the map stays fixed.",
+      "El ejemplo usa una cámara y un campo simulados.",
+      "This example uses a simulated camera and pitch."
+    ],
+    "trail": [
+      "Compara la estela con el movimiento de las líneas del campo.",
+      "Compare the trail with the movement of the pitch markings.",
+      "Las líneas estables ayudan a detectar movimiento residual de cámara.",
+      "Stable markings help reveal residual camera motion.",
+      "La estela representa movimiento relativo en 2D.",
+      "The trail represents relative motion in 2D."
+    ],
+    "cuts": [
+      "Observa qué ocurre al cambiar a un primer plano.",
+      "Watch what happens at the cut to a close-up.",
+      "La proyección se detiene cuando faltan referencias del campo.",
+      "Projection stops when pitch reference points are missing.",
+      "El ejemplo es simulado y requiere recuperar referencias.",
+      "The example is simulated and requires reference points to be recovered."
+    ],
+    "light": [
+      "Compara las zonas soleadas, las sombras y las líneas de colores.",
+      "Compare sunlit areas, shadows and differently coloured markings.",
+      "El campo contiene marcas de varios deportes con colores similares.",
+      "The pitch contains markings for different sports in similar colours.",
+      "El vídeo ilustra la dificultad visual; no evalúa un detector.",
+      "The footage illustrates visual difficulty and does not evaluate a detector."
+    ],
+    "lines": [
+      "Compara las cuatro vistas del fotograma sin pintura visible.",
+      "Compare the four views of the frame with no visible markings.",
+      "Los trazos rojos señalan detecciones falsas en este fotograma.",
+      "Red traces indicate false detections in this frame.",
+      "La comparación destacada corresponde a un fotograma simulado.",
+      "The highlighted comparison is from one simulated frame."
+    ],
+    "detectores": [
+      "Busca el balón y compara las primeras propuestas de los cuatro modelos.",
+      "Find the ball and compare the four models' first candidates.",
+      "Los círculos señalan propuestas que pueden caer en lugares distintos.",
+      "The circles mark candidates that may fall in different places.",
+      "Sin una referencia anotada, el vídeo no establece qué modelo acierta.",
+      "Without an annotated reference, the clip cannot establish which model is correct."
+    ],
+    "fusion": [
+      "Compara la primera propuesta con la lista ampliada de candidatos.",
+      "Compare the first candidate with the expanded candidate list.",
+      "Una lista mayor puede incluir el balón y también distractores.",
+      "A larger list can include the ball and also distractors.",
+      "La cobertura de la lista y el acierto al elegir se miden por separado.",
+      "List coverage and the accuracy of the final choice are measured separately."
+    ],
+    "corner": [
+      "Sigue el centro desde la única cámara y compara los tres vuelos.",
+      "Follow the cross from one camera and compare the three paths.",
+      "Distintas alturas pueden proyectarse en la misma zona de imagen.",
+      "Different heights can project to the same image location.",
+      "Los vuelos son hipótesis compatibles; la altura real queda sin medir.",
+      "The paths are compatible hypotheses; the actual height remains unmeasured."
+    ],
+    "sim": [
+      "Sigue los identificadores durante el cruce de jugadores.",
+      "Follow the identifiers as players cross.",
+      "Los IDs del simulador permiten comprobar las asignaciones del seguimiento.",
+      "Simulator IDs allow tracking assignments to be checked.",
+      "Son identidades de referencia de la simulación.",
+      "These are reference identities from the simulation."
+    ],
+    "boxes": [
+      "Observa el grupo de jugadores que espera el centro.",
+      "Watch the group of players waiting for the cross.",
+      "Cuando dos cuerpos se solapan, una caja puede cubrir ambos.",
+      "When two bodies overlap, one box can cover both.",
+      "Los IDs de pista indican continuidad estimada, sin identificar personas.",
+      "Track IDs indicate estimated continuity without identifying people."
+    ],
+    "posefield": [
+      "Compara la dirección de carrera y la orientación del cuerpo.",
+      "Compare the running direction and body orientation.",
+      "Un jugador puede girar el cuerpo mientras sigue corriendo.",
+      "A player can turn their body while continuing to run.",
+      "La orientación de la cabeza no determina exactamente la mirada.",
+      "Head orientation does not establish the exact direction of gaze."
+    ],
+    "pose": [
+      "Compara la referencia, la última postura y la predicción WP07.",
+      "Compare the reference, last observed pose and WP07 prediction.",
+      "La postura congelada sirve como referencia sencilla para medir el error.",
+      "The frozen pose provides a simple baseline for measuring error.",
+      "El piloto usa referencias estimadas y dos mitades del mismo partido.",
+      "The pilot uses estimated references and two halves of the same match."
+    ],
+    "plantilla": [
+      "Compara A, B y C con un presupuesto de 25.000 monedas.",
+      "Compare A, B and C with a budget of 25,000 coins.",
+      "B aporta dos puntos más de química que A y cuesta 4.000 más.",
+      "B adds two chemistry points over A and costs 4,000 more.",
+      "La animación usa valores de ejemplo y explica el procedimiento.",
+      "The animation uses example values to explain the procedure."
+    ]
+  }
+}

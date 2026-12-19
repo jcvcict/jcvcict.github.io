@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jcvcict.github.io/sitemap.xml

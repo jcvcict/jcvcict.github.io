@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:05.042
+Compare the reference, last observed pose
+and WP07 prediction.
+
+00:00:05.042 --> 00:00:08.042
+The frozen pose provides a simple baseline
+for measuring error.
+
+00:00:08.042 --> 00:00:25.000
+The pilot uses estimated references and
+two halves of the same match.

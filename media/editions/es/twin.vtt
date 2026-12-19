@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:06.042
+Compara al jugador en la retransmisión y
+en el mapa.
+
+00:00:06.042 --> 00:00:09.042
+Si gira la cámara, una posición fija debe
+seguir fija en el mapa.
+
+00:00:09.042 --> 00:00:27.000
+El mapa depende de la calibración y de las
+referencias visibles.

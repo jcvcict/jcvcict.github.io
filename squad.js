@@ -12,7 +12,7 @@ const profiles=[[25,35,15,15,10],[60,26,6,6,2],[5,18,44,8,25],[7,38,5,45,5]]
 const fields=()=>en?['Pace','Finishing','Passing','Strength','Chemistry']:['Ritmo','Remate','Pase','Físico','Química']
 const cost=p=>p[2]+' k'
 const name=p=>p[1].split(' ').at(-1)
-const photo=p=>'<img alt="" src="portraits/'+p[0]+'.jpg">'
+const photo=p=>'<img alt="" src="'+(en?'../':'')+'portraits/'+p[0]+'.jpg">'
 const summary=r=>r.team.map(name).join(' + ')
 const num=n=>n.toFixed(2).replace('.',en?'.':',')
 function rank(){
@@ -35,6 +35,10 @@ function slider(key,i,label,x,min,max,unit=''){
 }
 function controls(){
  $('#controlPanel').innerHTML='<small>'+tr('Delanteros','Forwards')+'</small><div class="picks">'+choices(['4–3–3 · 1 '+tr('punta','striker'),'4–4–2 · 2 '+tr('puntas','strikers')],count-1,'count')+'</div>'+slider('budget',0,tr('Presupuesto','Budget'),budget,10,200,' k')+'<small>'+tr('Estilo de juego','Playing style')+'</small><div class="picks">'+choices(en?['Balanced','Counter','Possession','Crosses']:['Equilibrado','Contraataque','Posesión','Centros'],profile,'profile')+'</div>'+fields().map((f,i)=>slider('weight',i,f,weights[i],0,100)).join('')
+ const note=document.createElement('p')
+ note.className='notice'
+ note.textContent=tr('Al menos un criterio debe tener peso. Si todos llegan a cero, el último vuelve a 1.','At least one criterion needs a weight. If all reach zero, the last returns to 1.')
+ $('#controlPanel').append(note)
 }
 function outcome(){
  const ranking=rank(),ok=ranking.filter(x=>x.price<=budget),[best,other]=ok,champ=ranking[0]
@@ -73,6 +77,9 @@ $('.try').addEventListener('click',e=>{
  else if('fund'in d)budget=+d.fund
  else return
  controls();outcome()
+ const key='count'in d?'count':'profile'in d?'profile':null
+ if(key) $('#controlPanel').querySelector('[data-'+key+'="'+d[key]+'"]')?.focus({preventScroll:true})
+ else $('#budget0')?.focus({preventScroll:true})
 })
 $('.try').addEventListener('input',e=>{
  const el=e.target,d=el.dataset,x=+el.value
