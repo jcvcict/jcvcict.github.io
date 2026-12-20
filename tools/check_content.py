@@ -55,7 +55,7 @@ for page in pages:
     if soup.html.get("lang") not in ("es", "en"):
         errors.append(f"{page}: missing language")
     for video in soup.select("video"):
-        if "media/editions/" not in video.get("src", ""):
+        if not any(path in video.get("src", "") for path in ("media/editions/", "media/featured/")):
             errors.append(f"{page}: video does not use an edition")
         track = video.select_one('track[kind="captions"]')
         if not track or track.get("srclang") != soup.html.get("lang"):
@@ -81,13 +81,14 @@ for url, alternates in languages.items():
         target = alternates.get(language)
         if target not in languages or languages[target].get("es") != alternates.get("es") or languages[target].get("en") != alternates.get("en"):
             errors.append(f"{url}: inconsistent {language} alternate")
-pdfs = list(root.glob("cv/**/*.pdf"))
-if len(pdfs) != 10:
-    errors.append(f"Expected 10 PDFs, found {len(pdfs)}")
-for pdf in pdfs:
+designed = [*root.glob("cv/*.pdf"), *root.glob("cv/en/*.pdf")]
+ats = [*root.glob("cv/ats/*.pdf"), *root.glob("cv/en/ats/*.pdf")]
+if len(designed) != 10 or len(ats) != 10:
+    errors.append(f"Expected 10 designed and 10 ATS PDFs, found {len(designed)} and {len(ats)}")
+for pdf in designed + ats:
     with pymupdf.open(pdf) as doc:
-        if len(doc) != 1:
-            errors.append(f"{pdf}: expected one page")
+        if len(doc) != (1 if pdf in ats else 2):
+            errors.append(f"{pdf}: unexpected page count")
         text = "".join(page.get_text() for page in doc)
         if "Juan Carlos Vargas Camacho" not in text or not all(x in text for x in ("Nter", "Innovasur", "DERA")):
             errors.append(f"{pdf}: missing key text")
@@ -97,4 +98,4 @@ if set(sitemap_urls) != canonicals or len(sitemap_urls) != len(canonicals):
     errors.append("Sitemap does not match canonical pages")
 if errors:
     raise SystemExit("\n".join(errors))
-print(f"{len(pages)} pages and 10 CVs checked.")
+print(f"{len(pages)} pages and 20 CV PDFs checked.")

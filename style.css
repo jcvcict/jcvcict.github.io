@@ -132,6 +132,13 @@ h4{letter-spacing:-.02em;font-size:21px;line-height:1.25;margin:0 0 12px}
 .cvrow>div+div{flex-wrap:wrap}
 .cvrow a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #78eaff;outline-offset:3px}
 main video{max-width:100%;aspect-ratio:8/5;object-fit:contain}
+.featured-demos>p{margin-bottom:20px}
+.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:26px 0}
+.featured-demo{display:block;padding:0 0 16px;min-width:0}
+.featured-demo+.featured-demo{border-top:0}
+.featured-demo video{display:block;width:100%;margin:0 0 14px;aspect-ratio:16/9;object-fit:contain;background:#0b1513;border-radius:10px}
+.featured-demo h3{margin-bottom:8px}
+@media(max-width:850px){.featured-grid{grid-template-columns:1fr}}
 main figure{margin:24px 0}
 main figcaption{color:#ccd1cd;margin-top:8px}
 

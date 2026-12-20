@@ -72,7 +72,7 @@ def build(language="es"):
     if language == "en":
         private = private / "en"
     private.mkdir(parents=True, exist_ok=True)
-    output = Path("cv") / ("en" if language == "en" else "")
+    output = Path.home() / "Documents" / "Juan-Carlos-Vargas-CV-ATS" / "PDF-ATS" / ("en" if language == "en" else "")
     output.mkdir(parents=True, exist_ok=True)
     for key, (title, intro, projects, skills) in (EN_PROFILES if language == "en" else PROFILES).items():
         case_url = LINKS[0] + "projects/" + CASES[key] + ("/en/" if language == "en" else "/")

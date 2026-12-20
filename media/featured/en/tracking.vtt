@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+The camera image is blurred.
+
+00:00:04.000 --> 00:00:09.000
+The marks and top-down view come from estimated tracking.
+
+00:00:09.000 --> 00:00:14.000
+Projected positions depend on calibration.

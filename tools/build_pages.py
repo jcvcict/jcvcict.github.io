@@ -151,8 +151,8 @@ def localise_home():
     s.select_one("#lang")["lang"] = "es"
     s.select_one("#lang")["aria-label"] = "ES · Read in Spanish"
     s.select_one("#lang").string = "ES"
-    s.select_one(".cvtop p").string = "English · One page per PDF"
-    s.select_one(".cvtop p")["data-en"] = "English · One page per PDF"
+    s.select_one(".cvtop p").string = "Designed PDFs · ATS versions available"
+    s.select_one(".cvtop p")["data-en"] = "Designed PDFs · ATS versions available"
     for el in s.select("[href], [src], [poster], [data-poster]"):
         for attr in ("href", "src", "poster", "data-poster"):
             val = el.get(attr, "")
@@ -161,8 +161,54 @@ def localise_home():
                     val = val.replace("cv/", "cv/en/", 1)
                 if attr in ("src", "poster", "data-poster"):
                     val = val.replace("media/editions/es/", "media/editions/en/", 1)
+                    val = val.replace("media/featured/es/", "media/featured/en/", 1)
                 el[attr] = "../" + val + ("en/" if attr == "href" and val.startswith("projects/") else "")
     return s
+
+
+def featured_home(s):
+    """Keep the featured demonstrations immediately below the introduction."""
+    for old in s.select("#demostraciones"):
+        old.decompose()
+    actions = s.select_one("#inicio .actions")
+    if not s.select_one("#featured-link"):
+        link = s.new_tag("a", href="#demostraciones", id="featured-link")
+        link["class"] = "btn ghost"
+        link["data-en"] = "Explore videos"
+        link.string = "Ver vídeos"
+        actions.append(link)
+    html = """
+    <section class="wrap block featured-demos" id="demostraciones">
+      <h2 data-en="Featured demonstrations">Demostraciones destacadas</h2>
+      <p data-en="Explore the digital twin, player tracking and track continuity. Camera footage is blurred in these excerpts.">Explora el gemelo digital, el seguimiento de jugadores y la continuidad de las pistas. La imagen de cámara está difuminada en estos extractos.</p>
+      <div class="featured-grid">
+        <article class="featured-demo">
+          <video controls playsinline preload="none" poster="media/featured/es/twin.jpg" src="media/featured/es/twin.mp4" aria-label="Gemelo digital" data-aria-en="Digital twin">
+            <track kind="captions" srclang="es" label="Guía visual en español" src="media/featured/es/twin.vtt">
+          </video>
+          <h3 data-en="Digital twin">Gemelo digital</h3>
+          <p data-en="Synchronised views of play, including a top-down representation and virtual cameras.">Vistas sincronizadas de la jugada, con una representación cenital y cámaras virtuales.</p>
+        </article>
+        <article class="featured-demo">
+          <video controls playsinline preload="none" poster="media/featured/es/tracking.jpg" src="media/featured/es/tracking.mp4" aria-label="Seguimiento de jugadores" data-aria-en="Player tracking">
+            <track kind="captions" srclang="es" label="Guía visual en español" src="media/featured/es/tracking.vtt">
+          </video>
+          <h3 data-en="Player tracking">Seguimiento de jugadores</h3>
+          <p data-en="Estimated player tracks and their projection onto the pitch.">Pistas estimadas de jugadores y su proyección sobre el campo.</p>
+        </article>
+        <article class="featured-demo">
+          <video controls playsinline preload="none" poster="media/featured/es/identity.jpg" src="media/featured/es/identity.mp4" aria-label="Continuidad de las pistas" data-aria-en="Track continuity">
+            <track kind="captions" srclang="es" label="Guía visual en español" src="media/featured/es/identity.vtt">
+          </video>
+          <h3 data-en="Track continuity">Continuidad de las pistas</h3>
+          <p data-en="An association experiment examining crossings and possible track errors.">Experimento de asociación en cruces y posibles errores de pista.</p>
+        </article>
+      </div>
+      <p><a class="link" href="https://www.youtube.com/watch?v=9z6JFDtxhtU" rel="noopener noreferrer" target="_blank" data-en="Watch on YouTube · Predicting football match results with AI · FC Assistant">Ver en YouTube · Predice resultados de partidos de fútbol con IA · FC Assistant</a></p>
+    </section>
+    """
+    section = BeautifulSoup(html, "html.parser").section
+    s.select_one("#proyectos").insert_before(section)
 
 def seo(s, path, alternate, image="juan-carlos.jpg"):
     head = s.head
@@ -199,6 +245,7 @@ def build():
           + ";\nconst portfolioTiming=" + json.dumps({k: video_timing[k] for k in ("intro_seconds", "freeze_seconds")}) + ";\n")
     # The Spanish homepage is the editable source. Avoid accumulating generated metadata.
     es = ensure_head(BeautifulSoup(Path("index.html").read_text(encoding="utf-8"), "html.parser"))
+    featured_home(es)
     film = es.select_one("#film")
     film["src"] = "media/editions/es/twin.mp4"
     film["poster"] = "media/editions/es/twin.jpg"
@@ -226,10 +273,23 @@ def build():
         script = es.new_tag("script", src="clips-data.js")
         es.select_one('script[src="cinema.js"]').insert_before(script)
     es.select_one("#lang")["aria-label"] = "EN · Leer en inglés"
+    es.select_one(".cvtop p").string = "PDF diseñados · Versiones ATS disponibles"
+    es.select_one(".cvtop p")["data-en"] = "Designed PDFs · ATS versions available"
     for row in es.select(".cvrow"):
         title = row.select_one("strong").get_text(strip=True)
         title_en = row.select_one("strong").get("data-en", title)
+        if not row.select_one("[data-ats]"):
+            pdf_link = row.select_one("a[href$='.pdf']")
+            ats = es.new_tag("a", href="cv/ats/" + pdf_link["href"].rsplit("/", 1)[-1],
+                             attrs={"class": "link", "data-ats": "", "target": "_blank", "rel": "noopener"})
+            ats["data-en"] = "ATS PDF"
+            ats.string = "PDF ATS"
+            row.find_all("div", recursive=False)[-1].append(ats)
         for link in row.select("a"):
+            if link.has_attr("data-ats"):
+                link["aria-label"] = "PDF ATS de " + title
+                link["data-label-en"] = "ATS PDF for " + title_en
+                continue
             download = link.has_attr("download")
             link["aria-label"] = ("Descargar PDF del CV de " if download else "Ver CV de ") + title
             link["data-label-en"] = ("Download PDF for " if download else "View résumé for ") + title_en

@@ -28,9 +28,11 @@ Las ediciones conservan el encuadre original durante la reproducción e incorpor
 
 Los vídeos no tienen audio. Cada edición dispone de miniatura y una pista WebVTT opcional. `tools/check_video_editions.py` comprueba resolución, duración, pausa, correspondencia con la fuente, miniatura y tiempos de subtítulos.
 
+La portada destaca tres extractos del gemelo digital, el seguimiento y la continuidad de pistas. La imagen de cámara está difuminada y las vistas esquemáticas se conservan. El difuminado no garantiza anonimización. Se incluye un enlace al vídeo de FC Assistant en YouTube.
+
 ## Currículums
 
-Los PDF tienen texto seleccionable, enlaces y una página por perfil. `tools/check_cvs.py` compara su contenido con los documentos editables generados localmente. Los editables se mantienen fuera del repositorio. La compatibilidad con un ATS comercial concreto requiere una prueba en ese sistema.
+Los PDF diseñados conservan la plantilla de dos páginas, con texto seleccionable y enlaces. Hay versiones alternativas de una columna para ATS. `tools/check_designed_cvs.py` compara los PDF diseñados con sus formularios editables y `tools/check_cvs.py` compara los PDF ATS con los documentos Word. Los archivos editables se mantienen fuera del repositorio. La compatibilidad con un ATS comercial concreto requiere una prueba en ese sistema.
 
 ## Web y accesibilidad
 

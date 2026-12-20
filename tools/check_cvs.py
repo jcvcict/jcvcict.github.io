@@ -28,7 +28,7 @@ def main():
     for lang in ("es", "en"):
         for profile in PROFILES:
             name = f"CV-Juan-Carlos-Vargas-{profile}"
-            pdf = ROOT / "cv" / ("en" if lang == "en" else "") / (name + ".pdf")
+            pdf = PRIVATE / "PDF-ATS" / ("en" if lang == "en" else "") / (name + ".pdf")
             docx = PRIVATE / ("en" if lang == "en" else "") / (name + ".docx")
             with zipfile.ZipFile(docx) as archive:
                 root = ET.fromstring(archive.read("word/document.xml"))

@@ -65,6 +65,23 @@ async function main() {
       if (await page.locator('#cuePoint').count() !== 1) failures.push('Missing evidence cue')
       for (const home of ['/', '/en/']) {
         await page.goto(base+home)
+        const featured = page.locator('#demostraciones video')
+        if (await featured.count() !== 3) failures.push(home + ' missing featured videos')
+        if (width === 1280) {
+          for (const video of await featured.all()) {
+            const src = await video.getAttribute('src')
+            const track = await video.locator('track').getAttribute('src')
+            if (!(await page.request.head(new URL(src, base+home).href)).ok() ||
+                !(await page.request.head(new URL(track, base+home).href)).ok())
+              failures.push(home + ' missing featured asset')
+            await video.evaluate(async element => {
+              element.muted = true
+              await element.play()
+            })
+            await page.waitForFunction(element => element.currentTime > 0.1, await video.elementHandle())
+            await video.evaluate(element => element.pause())
+          }
+        }
         await page.locator('[data-cat="-1"]').click()
         await page.locator('#playlist img[src]').first().waitFor({ state:'attached' })
         const assets = await page.locator('#playlist img, .roster img').evaluateAll(nodes =>
