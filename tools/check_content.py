@@ -90,8 +90,10 @@ for pdf in designed + ats:
         if len(doc) != (1 if pdf in ats else 2):
             errors.append(f"{pdf}: unexpected page count")
         text = "".join(page.get_text() for page in doc)
-        if "Juan Carlos Vargas Camacho" not in text or not all(x in text for x in ("Nter", "Innovasur", "DERA")):
+        if "Juan Carlos Vargas Camacho" not in text or not all(x in text for x in ("Nter", "Innovasur")):
             errors.append(f"{pdf}: missing key text")
+        if any(term in text for term in ("WorldCore", "WP07")):
+            errors.append(f"{pdf}: unexplained internal experiment name")
 tree = ET.parse(root / "sitemap.xml")
 sitemap_urls = [n.text for n in tree.findall("{*}url/{*}loc")]
 if set(sitemap_urls) != canonicals or len(sitemap_urls) != len(canonicals):

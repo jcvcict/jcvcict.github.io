@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = Path.home() / "Documents" / "Juan-Carlos-Vargas-CV-ATS"
 
 from cv_content import PROFILES, designed_fields
+from cv_projects_page import project_page
 
 SKILLS = PROFILES
 
@@ -83,46 +84,11 @@ def correct_website_label(page):
                     return
 
 
-def translate_photo_credit(page):
-    for block in page.get_text("dict")["blocks"]:
-        for line in block.get("lines", []):
-            for span in line["spans"]:
-                if span["text"].startswith("Real Jaén CF y SINBAD"):
-                    rect = pdf.Rect(span["bbox"])
-                    page.add_redact_annot(rect, fill=False)
-                    page.apply_redactions(images=0, graphics=0, text=0)
-                    page.insert_text(span["origin"], "Real Jaén CF and SINBAD² · UJA photo, July 2026",
-                                     fontsize=span["size"], fontname="hebo", color=(0, 0.34, 0.30))
-                    page.insert_link({"kind": pdf.LINK_URI, "from": rect,
-                                      "uri": "https://www.ujaen.es/servicios/otri/noticias/acuerdo-de-colaboracion-entre-el-real-jaen-y-el-grupo-de-investigacion-sinbad2-de-la-uja"})
-                    return
-
-
-def draw_data_diagram(page, lang):
-    """Illustrate the public DERA example in the template's visual style."""
-    navy = (0.07, 0.13, 0.23)
-    mint = (0.64, 0.88, 0.23)
-    white = (1, 1, 1)
-    page.draw_rect(pdf.Rect(30, 564, 243, 685), color=navy, fill=navy, overlay=True)
-    page.insert_text((42, 582), "DERA / ETL", fontsize=11, fontname="hebo", color=white)
-    page.insert_text((42, 596), "DATOS GEOGRÁFICOS" if lang == "es" else "GEOSPATIAL DATA",
-                     fontsize=6.5, fontname="helv", color=mint)
-    captions = ("Fuente", "Validación", "Exportación") if lang == "es" else ("Source", "Validate", "Export")
-    for (x, label), caption in zip(((42, "WFS"), (108, "ETL"), (174, "CSV")), captions):
-        page.draw_rect(pdf.Rect(x, 613, x + 56, 642), color=mint, fill=navy, width=0.7)
-        page.insert_text((x + 8, 632), label, fontsize=9, fontname="hebo", color=white)
-        page.insert_text((x + 3, 655), caption, fontsize=7, fontname="helv", color=white)
-    page.insert_text((42, 675), "IECA / ANDALUCIA", fontsize=6.5, fontname="helv", color=mint)
-
-
 def build(template, profile, lang):
     doc = pdf.open(stream=template, filetype="pdf")
     if lang == "en":
         translate_labels(doc[0])
-        translate_photo_credit(doc[1])
     correct_website_label(doc[0])
-    if profile in ("Datos", "Software"):
-        draw_data_diagram(doc[1], lang)
     values = field_values(profile, lang)
     bold_names = {"p1_texto_1", "p1_texto_2", "p1_texto_4", "p1_texto_7",
                   *(f"p1_texto_{n}" for n in range(10, 18, 2)),
@@ -137,7 +103,7 @@ def build(template, profile, lang):
     doc.xref_set_key(doc.pdf_catalog(), "AcroForm/DR", f"<< /Font << /HeBo {bold} 0 R /Helv {regular} 0 R >> >>")
     doc.xref_set_key(doc.pdf_catalog(), "AcroForm/NeedAppearances", "false")
     seen = set()
-    for page in doc:
+    for page in [doc[0]]:
         for widget in page.widgets() or []:
             name = widget.field_name
             value = values[name]
@@ -175,15 +141,11 @@ def build(template, profile, lang):
                 da = doc.xref_get_key(widget.xref, "DA")[1].replace("/Helv", "/HeBo")
                 doc.xref_set_key(widget.xref, "DA", pdf.get_pdf_str(da))
             seen.add(name)
-    if seen != set(values):
-        raise ValueError(f"Unexpected form fields: {seen ^ set(values)}")
-    page = doc[1]
-    projects = (("match-intelligence", (264, 121, 561, 288)),
-                ("fc-assistant", (30, 421, 243, 541)),
-                ("citybrain" if profile in ("Datos", "Software") else "simulator", (30, 565, 243, 685)))
-    for project, rect in projects:
-        url = f"https://jcvcict.github.io/projects/{project}/" + ("en/" if lang == "en" else "")
-        page.insert_link({"kind": pdf.LINK_URI, "from": pdf.Rect(rect), "uri": url})
+    if seen != {name for name in values if name.startswith("p1_")}:
+        raise ValueError("Unexpected first-page form fields")
+    project_page(doc, profile, lang, bold, fit_size)
+    doc[0].insert_link({"kind": pdf.LINK_URI, "from": pdf.Rect(362, 649, 571, 666),
+                        "uri": "https://doi.org/10.1007/978-3-032-10489-2_41"})
     title = PROFILES[profile]["title"][int(lang == "en")]
     doc.set_metadata({"title": f"{title} | Juan Carlos Vargas Camacho",
                       "author": "Juan Carlos Vargas Camacho"})

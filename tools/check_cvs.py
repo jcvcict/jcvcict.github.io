@@ -12,11 +12,11 @@ PRIVATE = Path.home() / "Documents" / "Juan-Carlos-Vargas-CV-ATS"
 NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
 PROFILES = ("Datos", "IA", "Decision", "Software", "Deporte")
 REQUIRED = {
-    "Datos": ("SQL", "WEKA", "RAG", "DERA"),
-    "IA": ("WorldCore", "IMM", "WEKA", "RAG"),
-    "Decision": ("TOPSIS", "FC Assistant"),
+    "Datos": ("SQL", "ETL", "CityBrain"),
+    "IA": ("Match Intelligence", "WEKA", "RAG"),
+    "Decision": ("FC Assistant",),
     "Software": ("Angular", "NestJS", "REST"),
-    "Deporte": ("WorldCore", "IMM", "TOPSIS"),
+    "Deporte": ("Match Intelligence", "FC Assistant"),
 }
 
 
@@ -40,6 +40,7 @@ def main():
                 assert compact(text) == compact(editable), (pdf, "text differs from DOCX")
                 for term in (*REQUIRED[profile], "Nter", "Innovasur", "2026", "2025"):
                     assert term in text, (pdf, "missing", term)
+                assert "WorldCore" not in text and "IMM" not in text, pdf
                 urls = {link.get("uri", "") for link in page.get_links()}
                 assert len(urls) == 5 and any("doi.org/" in url for url in urls), (pdf, urls)
                 for block in page.get_text("blocks"):

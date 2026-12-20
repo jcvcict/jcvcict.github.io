@@ -12,7 +12,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from xml.sax.saxutils import escape
 
-from cv_content import PROFILES, ATS_SKILLS, NTER, INNOVASUR, FC, SIM, DOI
+from cv_content import PROFILES, ATS_SKILLS, NTER, INNOVASUR, DOI
+from cv_projects import ORDER, PROJECTS
 
 LINKS = ["https://jcvcict.github.io/", "https://github.com/jcvcict", "https://www.linkedin.com/in/juan-carlos-vargas-camacho-a52506373/"]
 CASES = {"IA": "match-intelligence", "Datos": "citybrain", "Decision": "fc-assistant",
@@ -47,18 +48,11 @@ def build(language="es"):
     for key, profile in PROFILES.items():
         title = profile["title"][i]
         case_url = LINKS[0] + "projects/" + CASES[key] + ("/en/" if i else "/")
-        match_body = profile["match"][2 + i]
-        if key == "Deporte":
-            match_body += pick(
-                " En validación a 1 s, WorldCore obtuvo 3,55 m frente a 4,33 m de IMM en jugadores ocultos.",
-                " At 1 s on validation data, WorldCore achieved 3.55 m versus IMM's 4.33 m for hidden players.")
-        selected = {
-            "Datos": [(pick("ETL de DERA", "DERA ETL"), pick("Preparé un ejemplo independiente que consulta provincias de DERA mediante WFS, valida códigos y coordenadas y exporta los datos a CSV.", "Built an independent example that queries DERA province data through WFS, validates codes and coordinates, and exports the data to CSV.")), ("Match Intelligence", match_body)],
-            "IA": [("Match Intelligence", match_body), ("FC Assistant", FC[i])],
-            "Decision": [("FC Assistant", FC[i]), (pick("Simulador de partidos", "Match simulator"), SIM[i])],
-            "Software": [("FC Assistant", pick("Desarrollé la interfaz Angular y servicios NestJS para configurar criterios y consultar resultados. Usé MongoDB, Redis y Docker Compose.", "Built the Angular interface and NestJS services for configuring criteria and viewing results. Used MongoDB, Redis and Docker Compose.")), ("Match Intelligence", match_body)],
-            "Deporte": [("Match Intelligence", match_body), ("FC Assistant", FC[i])],
-        }[key]
+        selected = [
+            (PROJECTS[project]["name"][i] + " · " + PROJECTS[project]["context"][i],
+             PROJECTS[project]["work"][i] + " " + PROJECTS[project]["result"][i])
+            for project in ORDER[key][:2]
+        ]
         blocks = [
             ("title", "Juan Carlos Vargas Camacho"), ("sub", title),
             ("body", pick("Portafolio: ", "Portfolio: ") + LINKS[0]),

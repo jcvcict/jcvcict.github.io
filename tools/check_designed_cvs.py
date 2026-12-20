@@ -22,7 +22,7 @@ def main():
             with pdf.open(public) as designed, pdf.open(form) as editable:
                 assert len(designed) == len(editable) == 2, name
                 assert not any(list(p.widgets() or []) for p in designed), name
-                assert [len(list(p.widgets() or [])) for p in editable] == [34, 18], name
+                assert [len(list(p.widgets() or [])) for p in editable] == [34, 14], name
                 for page, source in zip(designed, editable):
                     assert compact(page.get_text()) == compact(source.get_text()), (name, lang, page.number)
                     for widget in source.widgets() or []:
@@ -30,7 +30,11 @@ def main():
                         assert compact(widget.field_value) in compact(source.get_text()), (
                             name, lang, widget.field_name, "text clipped in PDF appearance")
                     assert len(page.get_links()) == len(source.get_links()), name
-                assert "Nter" in designed[0].get_text() and "DERA" in designed[0].get_text(), name
+                assert "Nter" in designed[0].get_text() and "Innovasur" in designed[0].get_text(), name
+                primary = {"Datos": "CityBrain", "IA": "Match Intelligence", "Decision": "FC Assistant",
+                           "Software": "FC Assistant", "Deporte": "Match Intelligence"}[profile]
+                assert primary in designed[1].get_text(), name
+                assert not any(term in designed[1].get_text() for term in ("WorldCore", "WP07", "IMM")), name
                 assert any("doi.org" in link.get("uri", "") for link in designed[1].get_links()), name
     print("10 designed PDFs and editable forms checked.")
 
