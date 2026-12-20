@@ -3,6 +3,7 @@ import {GLTFLoader} from './vendor/football/GLTFLoader.js';
 import {clone} from './vendor/football/SkeletonUtils.js';
 import {addField} from './pitch-demo.js';
 import {addStadium,lightScene} from './stadium-scene.js';
+import {createTrackingCamera,setupViewerFocus} from './tracking-camera.js';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export async function initRealPitch(section,en){
@@ -12,10 +13,11 @@ export async function initRealPitch(section,en){
   const speed=q('[data-speed]'),labels=q('[data-labels]');
   const loading=document.createElement('p');loading.className='pitch-loading';
   loading.textContent=tr('Cargando campo y jugadores 3D…','Loading 3D pitch and players…');stage.append(loading);
-  const [gltf,track,footage]=await Promise.all([
+  const [gltf,track,footage,calibration]=await Promise.all([
     new GLTFLoader().loadAsync(new URL('./vendor/football/player-low.glb',import.meta.url).href),
     fetch(new URL('./content/match-tracking.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Tracking unavailable');return r.json();}),
-    fetch(new URL(video.dataset.src,document.baseURI)).then(r=>{if(!r.ok)throw Error('Footage unavailable');return r.blob();})
+    fetch(new URL(video.dataset.src,document.baseURI)).then(r=>{if(!r.ok)throw Error('Footage unavailable');return r.blob();}),
+    fetch(new URL('./content/match-camera.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Camera calibration unavailable');return r.json();})
   ]);
   // A local blob supports precise seeking even on hosts without HTTP range requests.
   video.src=URL.createObjectURL(footage);
@@ -25,7 +27,22 @@ export async function initRealPitch(section,en){
   renderer.toneMappingExposure=1.15;
   loading.remove();stage.append(renderer.domElement);
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,500);
-  lightScene(scene);addField(scene);addStadium(scene);
+  lightScene(scene);addField(scene);
+  const beforeStadium=new Set(scene.children);addStadium(scene);
+  const stadiumMaterials=new Set();
+  for(const object of scene.children)if(!beforeStadium.has(object))object.traverse(o=>{
+    if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])stadiumMaterials.add(m);
+  });
+  // The reconstructed broadcast rig sits above the near stand. Cut away that
+  // stand in the broadcast view so its geometry cannot block the pitch.
+  const nearStandCut=new THREE.Plane(new THREE.Vector3(0,0,-1),34);
+  renderer.localClippingEnabled=true;
+  let stadiumCut=false;
+  function updateStadiumCut(enabled){
+    if(stadiumCut===enabled)return;
+    stadiumCut=enabled;
+    for(const m of stadiumMaterials){m.clippingPlanes=enabled?[nearStandCut]:null;m.needsUpdate=true;}
+  }
   const ball=new THREE.Mesh(new THREE.SphereGeometry(.115,20,16),
     new THREE.MeshStandardMaterial({color:0xffffff,roughness:.65}));scene.add(ball);
   const shadowMat=new THREE.MeshBasicMaterial({color:0x18251a,transparent:true,opacity:.27,depthWrite:false});
@@ -75,9 +92,11 @@ export async function initRealPitch(section,en){
     next.reset().play();if(old&&old!==next)old.crossFadeTo(next,.18,false);
     a.mode=name;
   }
+  let currentPlayers=new Map();
   function updateActors(t,dt){
     const index=clamp(Math.floor(t*track.fps),0,samples.length-1);
     const a=samples[index],b=samples[Math.min(index+1,samples.length-1)],f=clamp((t-a.t)*track.fps,0,1);
+    currentPlayers=a.players;
     for(const [id,actor] of active){
       if(!a.players.has(id)){actor.used=false;actor.group.visible=false;active.delete(id);}
     }
@@ -100,11 +119,19 @@ export async function initRealPitch(section,en){
         a.ball[1]+(next[1]-a.ball[1])*f);
     }else ball.visible=false;
   }
-  let az=.8,el=.72,distance=62,manual=false,drag=null,manualTarget=new THREE.Vector3(),last=0,visible=true;
-  let target=new THREE.Vector3(),lastTarget=new THREE.Vector3();
-  function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-  new ResizeObserver(resize).observe(stage);resize();
+  let last=0,visible=true;
+  const controller=createTrackingCamera({section,stage,camera,calibration,
+    getPlayers:()=>currentPlayers,getBall:()=>ball.visible?ball.position:null});
+  setupViewerFocus(section);
+  function resize(){
+    const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+    const broadcast=controller.mode==='broadcast',aspect=16/9;
+    const width=broadcast?Math.min(w,h*aspect):w,height=broadcast?width/aspect:h;
+    renderer.setSize(Math.round(width),Math.round(height),false);
+    renderer.domElement.style.width=width+'px';renderer.domElement.style.height=height+'px';
+    camera.aspect=width/height;camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);section.addEventListener('tracking-resize',resize);resize();
   new IntersectionObserver(es=>{visible=es[0].isIntersecting;last=0;},{rootMargin:'100px'}).observe(stage);
   function syncPlay(){play.textContent=video.paused?tr('Reproducir','Play'):tr('Pausar','Pause');
     play.setAttribute('aria-pressed',String(!video.paused));}
@@ -114,20 +141,7 @@ export async function initRealPitch(section,en){
   play.onclick=()=>{if(video.paused)video.play().catch(syncPlay);else video.pause();};
   timeline.oninput=()=>{video.currentTime=+timeline.value;};
   speed.onchange=()=>{video.playbackRate=+speed.value;};
-  section.querySelector('[data-reset]').onclick=()=>{video.currentTime=1.5;manual=false;cameraSelect.value='action';az=.8;el=.72;distance=62;};
-  cameraSelect.onchange=()=>{manual=false;};
-  function begin(){if(!manual){manualTarget.copy(lastTarget);manual=true;}}
-  stage.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);});
-  stage.addEventListener('pointermove',e=>{if(!drag)return;begin();az-=(e.clientX-drag[0])*.008;
-    el=clamp(el+(e.clientY-drag[1])*.006,.12,1.53);drag=[e.clientX,e.clientY];});
-  const stop=()=>drag=null;stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);
-  stage.addEventListener('wheel',e=>{e.preventDefault();begin();distance=clamp(distance*Math.exp(e.deltaY*.001),12,260);},{passive:false});
-  stage.addEventListener('keydown',e=>{
-    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key))return;e.preventDefault();begin();
-    if(e.key==='ArrowLeft')az-=.12;if(e.key==='ArrowRight')az+=.12;
-    if(e.key==='ArrowUp')el=clamp(el-.08,.12,1.53);if(e.key==='ArrowDown')el=clamp(el+.08,.12,1.53);
-    if(e.key==='+')distance=clamp(distance*.9,12,260);if(e.key==='-')distance=clamp(distance*1.1,12,260);
-  });
+  section.querySelector('[data-reset]').onclick=()=>{video.currentTime=1.5;controller.reset();};
   let lastRender=0;
   function tick(now){
     requestAnimationFrame(tick);
@@ -136,19 +150,10 @@ export async function initRealPitch(section,en){
     const dt=last?Math.min((now-last)/1000,.05):0;last=now;
     const t=clamp(video.readyState<2?1.5:video.currentTime,0,19.9);
     timeline.value=t;clock.textContent=t.toFixed(1)+' s';updateActors(t,video.paused?0:dt*video.playbackRate);
-    if(!manual){
-      if(cameraSelect.value==='top'){target.set(0,0,0);distance=160;az=0;el=1.54;}
-      else if(cameraSelect.value==='angle'){target.set(0,0,0);distance=170;az=.75;el=.65;}
-      else {
-        const focus=ball.visible?ball.position:new THREE.Vector3();
-        const follow=cameraSelect.value==='follow';
-        const focusWeight=follow ? .8 : .35;
-        target.set(focus.x*focusWeight,0,focus.z*focusWeight);distance=follow?22:62;az=.8;el=follow ? .57 : .72;
-      }
-    }else target.copy(manualTarget);
-    lastTarget.copy(target);
-    camera.position.set(target.x+Math.sin(az)*Math.cos(el)*distance,Math.sin(el)*distance+2,
-      target.z+Math.cos(az)*Math.cos(el)*distance);camera.lookAt(target);renderer.render(scene,camera);
+    controller.update(t,dt);
+    updateStadiumCut(controller.mode==='broadcast'||(controller.mode==='free'&&
+      camera.position.z>34&&camera.position.y<24&&Math.abs(camera.position.x)<70));
+    renderer.render(scene,camera);
   }
   syncPlay();requestAnimationFrame(tick);
   const start=()=>{video.currentTime=1.5;if(!reducedMotion)video.play().catch(syncPlay);};

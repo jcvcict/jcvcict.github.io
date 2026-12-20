@@ -21,8 +21,10 @@ def demo_markup(slug, lang):
         if not simulation:
             root = "../../../" if en else "../../"
             stage = f"""<div class="tracking-split">
-              <div><h3>{t("Campo 3D", "3D pitch")}</h3>{stage}</div>
-              <div class="tracking-video"><h3>{t("Vídeo del partido", "Match footage")}</h3>
+              <div class="tracking-field"><div class="tracking-heading"><h3>{t("Campo 3D", "3D pitch")}</h3>
+                <button type="button" class="demo-button" data-view-mode="field">{t("Ampliar campo", "Expand pitch")}</button></div>{stage}</div>
+              <div class="tracking-video"><div class="tracking-heading"><h3>{t("Vídeo del partido", "Match footage")}</h3>
+                <button type="button" class="demo-button" data-view-mode="video">{t("Ampliar vídeo", "Expand video")}</button></div>
                 <video data-match-video muted playsinline preload="auto" poster="{root}media/jaen-zaragoza-tracking.jpg"
                   data-src="{root}media/jaen-zaragoza-tracking.mp4" aria-label="{t("Jaén–Zaragoza, vídeo sincronizado", "Jaén–Zaragoza synchronized footage")}">
                   <track kind="captions" srclang="{lang}" label="{t("Guía visual", "Visual guide")}" src="{root}media/tracking.{lang}.vtt">
@@ -32,21 +34,56 @@ def demo_markup(slug, lang):
               <label class="tracking-timeline">{t("Tiempo de la jugada", "Sequence time")}
                 <input data-timeline type="range" min="0" max="19.9" step=".1" value="0">
                 <output data-time>0.0 s</output></label>"""
+        camera_options = (f"""<option value="group">{t("Seguir grupo de jugadores", "Follow player group")}</option>
+              <option value="tactical">{t("Grupo · cámara táctica", "Group · tactical camera")}</option>
+              <option value="sideline">{t("Grupo · banda", "Group · sideline")}</option>
+              <option value="ball">{t("Seguir balón", "Follow ball")}</option>
+              <option value="wide">{t("Campo completo", "Full pitch")}</option>
+              <option value="top">{t("Cenital", "Top-down")}</option>
+              <option value="broadcast">{t("Cámara de retransmisión", "Broadcast camera")}</option>
+              <option value="free">{t("Cámara libre", "Free camera")}</option>""" if not simulation else
+              f"""<option value="action">{t("Vista de la jugada", "Play view")}</option>
+              <option value="angle">{t("Campo completo", "Full pitch")}</option>
+              <option value="top">{t("Cenital", "Top-down")}</option>
+              <option value="follow">{t("Seguir balón", "Follow ball")}</option>""")
+        viewer_start = '<div class="tracking-viewer" data-viewer data-focus="both">' if not simulation else ""
+        viewer_end = "</div>" if not simulation else ""
+        view_controls = (f"""<div class="tracking-focus-controls">
+            <button type="button" class="demo-button" data-view-mode="both">{t("Vista doble", "Side by side")}</button>
+            <button type="button" class="demo-button" data-view-mode="field">{t("Campo grande", "Pitch expanded")}</button>
+            <button type="button" class="demo-button" data-view-mode="video">{t("Vídeo grande", "Video expanded")}</button>
+          </div>
+          <div class="camera-settings" data-camera-settings hidden>
+            <label>{t("Giro horizontal", "Pan")} <input type="range" min="-30" max="30" step="1" value="0" data-pan data-value-key="pan"><output data-value="pan"></output></label>
+            <label>{t("Inclinación", "Tilt")} <input type="range" min="-20" max="20" step="1" value="0" data-tilt data-value-key="tilt"><output data-value="tilt"></output></label>
+            <label>Zoom <input type="range" min=".5" max="4" step=".1" value="1" data-zoom data-value-key="zoom"><output data-value="zoom"></output></label>
+            <button type="button" class="demo-button" data-broadcast-reset>{t("Restaurar cámara del vídeo", "Restore video camera")}</button>
+            <p class="demo-note">{t("Orientación y focal estimadas a partir de la cámara de origen. El vídeo conserva su encuadre original.", "Orientation and focal length are estimated from the source camera. The video retains its original framing.")}</p>
+          </div>
+          <div class="camera-settings" data-follow-settings hidden>
+            <label>{t("Distancia", "Distance")} <input type="range" min="15" max="120" step="1" value="65" data-follow-distance data-value-key="distance"><output data-value="distance"></output></label>
+            <label>{t("Elevación", "Elevation")} <input type="range" min="10" max="80" step="1" value="35" data-follow-elevation data-value-key="elevation"><output data-value="elevation"></output></label>
+            <label>{t("Ángulo", "Angle")} <input type="range" min="-180" max="180" step="1" value="40" data-follow-angle data-value-key="angle"><output data-value="angle"></output></label>
+            <button type="button" class="demo-button" data-follow-reset>{t("Restaurar encuadre", "Restore framing")}</button>
+          </div>
+          <div class="flight-controls" data-flight-controls hidden>
+            <p>{t("Arrastra para mirar, botón derecho o Mayús para desplazar. Usa WASD para moverte y Q/E para bajar o subir.", "Drag to look, right-drag or Shift-drag to pan. Use WASD to move and Q/E to descend or ascend.")}</p>
+            <div class="flight-pad">
+              {"".join(f'<button type="button" class="demo-button" data-move="{key}" aria-label="{label}">{label}</button>' for key,label in [("w",t("Avanzar","Forward")),("s",t("Retroceder","Back")),("a",t("Izquierda","Left")),("d",t("Derecha","Right")),("e",t("Subir","Up")),("q",t("Bajar","Down"))])}
+            </div>
+          </div>""" if not simulation else "")
         return f"""<section class="project-demo" id="demo" data-demo="pitch" data-mode="{'simulation' if simulation else 'tracking'}">
           <h2>{title}</h2><p>{intro}</p>
-          {stage}
+          {viewer_start}{stage}
           <div class="demo-controls">
             <button type="button" class="demo-button" data-play>{t("Pausar", "Pause")}</button>
             <button type="button" class="demo-button" data-reset>{t("Reiniciar", "Reset")}</button>
             <label>{t("Cámara", "Camera")} <select data-camera>
-              <option value="action">{t("Vista de la jugada", "Play view")}</option>
-              <option value="angle">{t("Campo completo", "Full pitch")}</option>
-              <option value="top">{t("Cenital", "Top-down")}</option>
-              <option value="follow">{t("Seguir balón", "Follow ball")}</option>
+              {camera_options}
             </select></label>
             <label>{t("Velocidad", "Speed")} <select data-speed><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
             <label><input type="checkbox" data-labels> {t("Números", "Numbers")}</label>{pressure}
-          </div>
+          </div>{view_controls}{viewer_end}
           <p class="demo-note">{t("Arrastra para girar la cámara y usa la rueda para acercarte. Las posiciones del partido son estimaciones y la escala del campo es aproximada.", "Drag to rotate the camera and scroll to zoom. Match positions are estimates and pitch scale is approximate.") if not simulation else t("Arrastra para girar la cámara y usa la rueda para acercarte. Los movimientos son simulados.", "Drag to rotate the camera and scroll to zoom. Movements are simulated.")}</p>
         </section>"""
     if slug == "fc-assistant":

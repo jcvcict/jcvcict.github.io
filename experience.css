@@ -65,6 +65,26 @@ main.case>section:not(.project-demo) h2{font-size:clamp(23px,2.4vw,36px);margin:
 .tracking-video video{display:block;width:100%;height:clamp(300px,34vw,480px);object-fit:contain;background:#101917;border-radius:12px}
 .tracking-timeline{display:flex;align-items:center;gap:12px;margin:16px 0;font-size:14px}
 .tracking-timeline input{flex:1;min-width:0;accent-color:var(--lime)}
+.tracking-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tracking-heading h3{margin:0}
+.tracking-heading .demo-button,.tracking-focus-controls .demo-button,.flight-pad .demo-button{font-size:13px;padding:7px 10px}
+.tracking-field .pitch-stage{display:flex;align-items:center;justify-content:center;cursor:grab}
+.tracking-field .pitch-stage:active{cursor:grabbing}
+.tracking-field .pitch-stage.broadcast-camera{background:#080d0b}
+.tracking-focus-controls{display:none;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tracking-viewer:not([data-focus="both"]) .tracking-focus-controls{display:flex}
+.tracking-viewer:not([data-focus="both"]) .tracking-split{grid-template-columns:minmax(0,1fr)}
+.tracking-viewer[data-focus="field"] .tracking-video,.tracking-viewer[data-focus="video"] .tracking-field{display:none}
+.tracking-viewer:fullscreen,.tracking-viewer.viewer-expanded{background:#0d1512;color:#edf5ee;overflow:auto;padding:clamp(12px,2vw,32px);width:100%;height:100%;box-sizing:border-box}
+.tracking-viewer.viewer-expanded{position:fixed;inset:0;z-index:10000}
+.tracking-viewer:not([data-focus="both"]) .pitch-stage,.tracking-viewer:not([data-focus="both"]) .tracking-video video{height:clamp(280px,62vh,850px)}
+.camera-settings,.flight-pad{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.camera-settings label{display:flex;align-items:center;gap:6px;font-size:14px}
+.camera-settings input{accent-color:var(--lime);max-width:130px}
+.flight-controls p{font-size:14px;color:#d4dfd8;margin:8px 0}
+.flight-pad .demo-button{touch-action:none;user-select:none}
+.camera-settings[hidden],.flight-controls[hidden]{display:none}
+.tracking-focus-controls [aria-pressed="true"]{border-color:var(--lime);color:var(--lime)}
 .pitch-loading{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#d4dfd8}
 .video-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:15px}
 .video-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:10px;text-decoration:none}

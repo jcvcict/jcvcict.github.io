@@ -15,7 +15,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8765';
   await page.locator('[data-timeline]').fill('5');
   await page.waitForTimeout(1000);
   assert.ok(await page.locator('[data-match-video]').evaluate(v=>v.currentTime>4));
-  await page.locator('[data-camera]').selectOption('follow');
+  await page.locator('[data-camera]').selectOption('ball');
   await page.locator('[data-labels]').check();
   await page.locator('.tracking-split').screenshot({path:path.join(os.tmpdir(),'tracking-fc-scene.png')});
   await page.goto(base+'/projects/fc-assistant/',{waitUntil:'networkidle'});
