@@ -4,6 +4,7 @@ from html import escape
 import json
 import os
 import textwrap
+from home_copy import home_copy
 
 ORIGIN = "https://jcvcict.github.io/"
 def video_schema(s, slug, lang, title, description):
@@ -101,8 +102,8 @@ CASES = {
         [
             ("Problema", "Problem", "Relacionar el vídeo de una cámara con las posiciones de los jugadores para revisar córneres. Los cruces, los zooms y las referencias ausentes limitan lo que se puede proyectar.", "Link footage from one camera to player positions to review corners. Crossings, zooms and missing landmarks limit what can be projected."),
             ("Mi trabajo", "My work", "Desarrollé experimentos de calibración, detección, seguimiento y predicción. Separé las referencias del campo del movimiento de los jugadores y sincronicé las vistas por instante.", "I developed calibration, detection, tracking and prediction experiments. I separated pitch references from player motion and synchronised views by time."),
-            ("Posición a 1 segundo", "Position at 1 second", "WorldCore causal v0, época 9. Entrené con 116.188 episodios de 13 partidos y validé con 26.989 de otros 3. A 1 s, el error final medio fue 4,33 m con IMM y 3,55 m con WorldCore en 9.147 episodios ocultos válidos. En 9.501 visibles fue 0,65 m y 0,83 m, respectivamente. La época se eligió en validación. Los ocultos combinan oclusiones simuladas y reales.", "Causal WorldCore v0, epoch 9. I trained on 116,188 episodes from 13 matches and validated on 26,989 from three other matches. At 1 s, mean final position error was 4.33 m for IMM and 3.55 m for WorldCore across 9,147 valid hidden episodes. Across 9,501 visible episodes it was 0.65 m and 0.83 m respectively. The epoch was selected on validation data. Hidden episodes combine simulated and real occlusion."),
-            ("Piloto de pose", "Pose pilot", "WP07 estudia pose hasta 1 s con tres ejemplos ilustrativos. La referencia de SkillCorner es estimada y la división usa dos partes del mismo partido. No hay validación externa en ese vídeo. La comparación de posición anterior corresponde a otro experimento.", "WP07 studies pose up to 1 s with three illustrative examples. SkillCorner provides an estimated reference and the split uses two halves of the same match. There is no external validation in that video. The position comparison above is a separate experiment."),
+            ("Predicción de posiciones", "Position prediction", "Preparé secuencias de posiciones y entrené un modelo para estimar la ubicación futura de los jugadores. Evalué sus predicciones en partidos separados del entrenamiento y las comparé con un método de referencia. El modelo entrenado redujo el error cuando los jugadores estaban ocultos; el método de referencia fue más preciso cuando eran visibles.", "I prepared position sequences and trained a model to estimate future player locations. I evaluated predictions on matches held out from training and compared them with a baseline. The trained model reduced error for hidden players; the baseline was more accurate for visible players."),
+            ("Predicción de postura", "Pose prediction", "Preparé un piloto con tres ejemplos de predicción de postura. La referencia es estimada y los datos proceden de dos partes del mismo partido. Los ejemplos son ilustrativos y carecen de validación externa.", "I prepared a pilot with three pose-prediction examples. The reference is estimated and the data comes from two halves of the same match. The examples are illustrative and lack external validation."),
             ("Límites", "Limits", "Una trayectoria de balón en imagen admite varias alturas compatibles. Los IDs de pista no identifican personas. La simulación ofrece referencias conocidas y no valida por sí sola el rendimiento en retransmisiones.", "A ball path in the image can be compatible with several heights. Track IDs do not identify people. Simulation provides known references and does not by itself validate broadcast performance.")
         ]),
     "fc-assistant": (
@@ -245,6 +246,7 @@ def build():
           + ";\nconst portfolioTiming=" + json.dumps({k: video_timing[k] for k in ("intro_seconds", "freeze_seconds")}) + ";\n")
     # The Spanish homepage is the editable source. Avoid accumulating generated metadata.
     es = ensure_head(BeautifulSoup(Path("index.html").read_text(encoding="utf-8"), "html.parser"))
+    home_copy(es)
     featured_home(es)
     film = es.select_one("#film")
     film["src"] = "media/editions/es/twin.mp4"
