@@ -171,6 +171,8 @@ export async function initRealPitch(section,en){
     updateStadiumCut(controller.mode==='broadcast'||(controller.mode==='free'&&
       camera.position.z>34&&camera.position.y<24&&Math.abs(camera.position.x)<70));
     renderer.render(scene,camera);
+    if(stage.dataset.renderedMode!==controller.mode)stage.dataset.renderedMode=controller.mode;
+    if(stage.dataset.rendered!==String(renderer.info.render.triangles))stage.dataset.rendered=String(renderer.info.render.triangles);
   }
   syncPlay();requestAnimationFrame(tick);
   const start=()=>{video.currentTime=1.5;if(!reducedMotion)video.play().catch(syncPlay);};

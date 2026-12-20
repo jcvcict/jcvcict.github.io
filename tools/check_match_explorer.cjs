@@ -18,8 +18,27 @@ const executablePath=process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome
       await page.locator('[data-case="'+id+'"].active').waitFor({timeout:60000});
       await page.locator('[data-pitch-stage] canvas').waitFor({timeout:60000});
       await page.waitForFunction(()=>document.querySelector('[data-match-video]').readyState>=2,{timeout:60000});
+      const geometry=await page.evaluate(async id=>{
+        const data=await fetch('/content/processed/'+id+'/overlay.json').then(r=>r.json());
+        const v=document.querySelector('[data-match-video]').getBoundingClientRect();
+        const c=document.querySelector('.mx-pose-overlay').getBoundingClientRect();
+        const field=document.querySelector('[data-pitch-stage]').getBoundingClientRect();
+        return {width:data.width,height:data.height,videoWidth:v.width,videoHeight:v.height,videoTop:v.top,fieldTop:field.top,
+          overlayWidth:c.width,overlayHeight:c.height,fieldWidth:field.width,fieldHeight:field.height};
+      },id);
+      assert.equal(geometry.width,1280);assert.equal(geometry.height,720);
+      assert.ok(Math.abs(geometry.videoWidth-geometry.overlayWidth)<2);
+      assert.ok(Math.abs(geometry.videoHeight-geometry.overlayHeight)<2);
+      assert.ok(Math.abs(geometry.fieldWidth/geometry.fieldHeight-16/9)<.03);
+      assert.ok(Math.abs(geometry.videoWidth/geometry.videoHeight-16/9)<.03);
+      assert.ok(Math.abs(geometry.videoTop-geometry.fieldTop)<3);
       await page.locator('[data-match-video]').evaluate(v=>{v.pause();v.currentTime=5;});
       await page.locator('[data-camera]').selectOption('broadcast');
+      await page.locator('[data-pitch-stage]').scrollIntoViewIfNeeded();
+      await page.waitForFunction(()=>document.querySelector('[data-pitch-stage]').dataset.renderedMode==='broadcast'&&
+        Number(document.querySelector('[data-pitch-stage]').dataset.rendered)>0,{timeout:30000});
+      await page.locator('[data-pitch-stage]').hover();
+      await page.mouse.wheel(0,-100);
       await page.locator('[data-overlay]').check();
       await page.locator('[data-pose]').check();
       assert.ok(await page.locator('[data-stats]').innerText());

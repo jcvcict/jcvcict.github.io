@@ -94,17 +94,6 @@ export function createTrackingCamera({section,stage,camera,calibration,getPlayer
   stage.addEventListener('wheel',e=>{
     e.preventDefault();
     if(mode==='broadcast'){
-      if(calibration.format==='quaternion'&&samples.length){
-        let lo=0,hi=samples.length-1;
-        while(lo<hi){const mid=Math.floor((lo+hi+1)/2);if(samples[mid][0]<=t)lo=mid;else hi=mid-1;}
-        const a=samples[lo],b=samples[Math.min(lo+1,samples.length-1)];
-        const f=b[0]>a[0]?clamp((t-a[0])/(b[0]-a[0]),0,1):0;
-        camera.position.set(lerp(a[1],b[1],f),lerp(a[2],b[2],f),lerp(a[3],b[3],f));
-        qa.fromArray(a,4);qb.fromArray(b,4);camera.quaternion.copy(qa).slerp(qb,f);
-        camera.rotateY(THREE.MathUtils.degToRad(+pan.value));
-        camera.rotateX(THREE.MathUtils.degToRad(+tilt.value));
-        camera.fov=lerp(a[8],b[8],f);camera.zoom=+zoom.value;camera.updateProjectionMatrix();return;
-      }
       zoom.value=String(clamp(+zoom.value*Math.exp(-e.deltaY*.001),.5,4));
       zoom.dispatchEvent(new Event('input'));
     }else{free();move(0,0,-Math.sign(e.deltaY),Math.min(15,Math.abs(e.deltaY)*.025));}
@@ -140,6 +129,17 @@ export function createTrackingCamera({section,stage,camera,calibration,getPlayer
   }
   function update(t,dt){
     if(mode==='broadcast'){
+      if(calibration.format==='quaternion'&&samples.length){
+        let lo=0,hi=samples.length-1;
+        while(lo<hi){const mid=Math.floor((lo+hi+1)/2);if(samples[mid][0]<=t)lo=mid;else hi=mid-1;}
+        const a=samples[lo],b=samples[Math.min(lo+1,samples.length-1)];
+        const f=b[0]>a[0]?clamp((t-a[0])/(b[0]-a[0]),0,1):0;
+        camera.position.set(lerp(a[1],b[1],f),lerp(a[2],b[2],f),lerp(a[3],b[3],f));
+        qa.fromArray(a,4);qb.fromArray(b,4);camera.quaternion.copy(qa).slerp(qb,f);
+        camera.rotateY(THREE.MathUtils.degToRad(+pan.value));
+        camera.rotateX(THREE.MathUtils.degToRad(+tilt.value));
+        camera.fov=lerp(a[8],b[8],f);camera.zoom=+zoom.value;camera.updateProjectionMatrix();return;
+      }
       const f=clamp(t*10,0,samples.length-1),i=Math.floor(f),a=samples[i],b=samples[Math.min(i+1,samples.length-1)],v=f-i;
       const at=n=>lerp(a[n],b[n],v);
       camera.position.set(at(1)*scale,at(3)*scale,-at(2)*scale);

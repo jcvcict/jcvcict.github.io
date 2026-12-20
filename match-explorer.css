@@ -81,3 +81,18 @@
 .mx-overlay-controls label {display:flex;align-items:center;gap:4px}
 .mx-overlay-controls [hidden] {display:none!important}
 @media(max-width:700px){.mx-case-list,.mx-stage-list,.mx-live-stats {grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tracking-viewer[data-focus="both"] .tracking-split {
+  grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+}
+.tracking-viewer[data-focus="both"] .tracking-split .pitch-stage {
+  position:relative;width:100%;height:auto;min-height:0;aspect-ratio:16/9;
+}
+.tracking-viewer[data-focus="both"] .tracking-split .pitch-stage canvas {
+  position:absolute;inset:0;
+}
+.tracking-viewer[data-focus="both"] .tracking-video video {
+  display:block;width:100%;height:auto;max-height:none;aspect-ratio:16/9;margin:0;object-fit:contain;
+}
+@media(max-width:850px){
+  .tracking-viewer[data-focus="both"] .tracking-split {grid-template-columns:minmax(0,1fr)}
+}

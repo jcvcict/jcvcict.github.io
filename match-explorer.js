@@ -68,6 +68,7 @@ async function boot(){
   const controls=document.createElement('div');controls.className='mx-overlay-controls';
   controls.innerHTML=`<label><input type="checkbox" data-overlay checked> ${tr('Mostrar detecciones','Show detections')}</label>
     <label><input type="checkbox" data-pose> ${tr('Mostrar postura estimada','Show estimated pose')}</label>
+    ${original?'':`<label><input type="checkbox" data-confidence> ${tr('Mostrar confianza','Show confidence')}</label>`}
     ${original?`<label><input type="checkbox" data-retarget checked> ${tr('Aplicar postura al modelo 3D','Apply pose to 3D model')}</label>`:''}`;
   wrap.after(controls);
   controls.querySelector('[data-retarget]')?.addEventListener('change',e=>{root.dataset.poseDriven=String(e.target.checked);});
@@ -83,6 +84,21 @@ async function boot(){
   const bones=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16],[0,5],[0,6]];
   const stats=panel.querySelector('[data-stats]');
   let last=-1;
+  function displayBoxes(rows){
+    // Hide near-identical rectangles in the display while preserving the
+    // original detections in the exported system output.
+    const area=b=>Math.max(0,b[2]-b[0])*Math.max(0,b[3]-b[1]);
+    function overlap(a,b){
+      const intersection=Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*
+        Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+      return intersection/Math.max(1,area(a)+area(b)-intersection);
+    }
+    const shown=[];
+    for(const row of [...rows].sort((a,b)=>b[2]-a[2])){
+      if(!shown.some(other=>overlap(row[0],other[0])>.72))shown.push(row);
+    }
+    return shown;
+  }
   function draw(){
     const r=wrap.getBoundingClientRect(),v=video.getBoundingClientRect(),w=v.width,h=v.height;
     if(!w||!h)return;
@@ -90,7 +106,7 @@ async function boot(){
     Object.assign(canvas.style,{width:w+'px',height:h+'px',left:(v.left-r.left)+'px',top:(v.top-r.top)+'px'});
     const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
     const scale=Math.min(w/overlay.width,h/overlay.height),ox=(w-overlay.width*scale)/2,oy=(h-overlay.height*scale)/2;
-    const frame=overlay.frames[Math.min(overlay.frames.length-1,Math.floor(video.currentTime*overlay.fps))];
+    const frame=overlay.frames[Math.min(overlay.frames.length-1,Math.round(video.currentTime*overlay.fps))];
     if(!frame)return;
     function skeleton(j){
       for(const [a,b] of bones)if(j[a]?.[2]>=4&&j[b]?.[2]>=4){
@@ -102,13 +118,15 @@ async function boot(){
     if(original){
       if(pose.checked)for(const [,j] of frame[1])skeleton(j);
     }else{
-      for(const [xy,group,confidence,j] of frame[1]){
+      for(const [xy,group,confidence,j] of displayBoxes(frame[1])){
         ctx.strokeStyle=group===1?'#73d6ff':group===2?'#ffcd68':'#c2ff42';
         const [x,y,x2,y2]=xy;
         if(boxes.checked){
           ctx.strokeRect(ox+x*scale,oy+y*scale,(x2-x)*scale,(y2-y)*scale);
-          ctx.font='bold 11px Arial';ctx.fillStyle=ctx.strokeStyle;
-          ctx.fillText(confidence.toFixed(2),ox+x*scale,Math.max(11,oy+y*scale-3));
+          if(controls.querySelector('[data-confidence]')?.checked){
+            ctx.font='bold 11px Arial';ctx.fillStyle=ctx.strokeStyle;
+            ctx.fillText(confidence.toFixed(2),ox+x*scale,Math.max(11,oy+y*scale-3));
+          }
         }
         if(pose.checked&&j.length)skeleton(j);
       }
@@ -125,11 +143,12 @@ async function boot(){
       <div><small>${tr('Campo de trabajo','Working pitch')}</small><strong>${current.dimensions.join(' × ')} m</strong></div>`;
   };
   function tick(){
-    const f=Math.floor(video.currentTime*overlay.fps);
+    const f=Math.round(video.currentTime*overlay.fps);
     if(f!==last){last=f;draw();renderStats();}
     requestAnimationFrame(tick);
   }
   boxes.addEventListener('change',draw);pose.addEventListener('change',draw);
+  controls.querySelector('[data-confidence]')?.addEventListener('change',draw);
   video.addEventListener('seeked',()=>{draw();renderStats();});
   new ResizeObserver(draw).observe(wrap);requestAnimationFrame(tick);
   const progress=document.createElement('section');progress.className='mx-analysis';viewer.after(progress);

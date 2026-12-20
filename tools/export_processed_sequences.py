@@ -128,7 +128,12 @@ def export_case(source, case, label, camera_type, source_url):
     out = ROOT/"content/processed"/case
     write(out/"track.json", {"fps": 10, "duration": 20, "dimensions": [length, width], "frames": track})
     write(out/"camera.json", {"format": "quaternion", "samples": calibration})
-    write(out/"overlay.json", {"width": 1920, "height": 1080, "fps": 5, "frames": overlays})
+    # Perception coordinates are in flujo.alto_entrada space, not source pixels.
+    meta = json.loads((base/"04_percepcion"/"meta.json").read_text(encoding="utf-8"))
+    video_meta = json.loads((base/"00_ficha"/"partido_inicial.json").read_text(encoding="utf-8"))["video"]
+    input_height = meta["flujo"]["alto_entrada"]
+    input_width = round(input_height * video_meta["ancho"] / video_meta["alto"])
+    write(out/"overlay.json", {"width": input_width, "height": input_height, "fps": 5, "frames": overlays})
     video = next((source/case/"tramo_000_180").glob("*.mp4"))
     dest = ROOT/"media/processed"/(case+".mp4")
     dest.parent.mkdir(parents=True, exist_ok=True)
