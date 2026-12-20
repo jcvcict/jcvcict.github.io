@@ -139,26 +139,13 @@ def home_copy(soup):
         set_copy(detail.summary.span, title, title_en)
         set_copy(detail.strong, tools, tools_en)
         set_copy(detail.p, work, work_en)
-    project_overview(soup)
+    if soup.select_one("#tfm"):
+        project_overview(soup)
     research_copy(soup)
     for link, es, en in zip(soup.select(".proofs .actions a"),
                             ("Vídeo y seguimiento", "Selección de plantillas", "Integración de datos"),
                             ("Video and tracking", "Squad selection", "Data integration")):
         set_copy(link, es, en)
-    units = soup.select(".bench .unit")
-    if len(units) != len(WORK):
-        raise ValueError("Unexpected homepage work sections")
-    for unit, (title, title_en, work, work_en, check, check_en) in zip(units, WORK):
-        set_copy(unit.h4, title, title_en)
-        set_copy(unit.div.p, work, work_en)
-        set_copy(unit.aside.small, "Qué comprobé", "What I checked")
-        set_copy(unit.aside.p, check, check_en)
-    bench = soup.select_one(".bench")
-    set_copy(bench.small, "Proyecto de máster", "Master's project")
-    set_copy(bench.h3, "Trabajo con vídeo y datos", "Work with video and data")
-    set_copy(bench.find("p"),
-             "Desarrollé y evalué herramientas para analizar vídeo, seguir objetos y estimar posiciones.",
-             "Developed and evaluated tools to analyse video, track objects and estimate positions.")
     summaries = [
         ("Aprendizaje automático · Visión por computador", "Machine learning · Computer vision"),
         ("Optimización · Simulación", "Optimization · Simulation"),

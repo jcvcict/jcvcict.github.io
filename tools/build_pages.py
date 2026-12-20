@@ -5,6 +5,8 @@ import json
 import os
 import textwrap
 from home_copy import home_copy
+from project_experience import general_home, decorate_project_page
+from demo_markup import demo_markup
 
 ORIGIN = "https://jcvcict.github.io/"
 def video_schema(s, slug, lang, title, description):
@@ -196,6 +198,8 @@ def seo(s, path, alternate, image="juan-carlos.jpg"):
 def write(path, content):
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
+    if path.startswith("projects/") and path.endswith("/index.html"):
+        content = decorate_project_page(content, path)
     p.write_text(content, encoding="utf-8")
 
 def build():
@@ -211,33 +215,7 @@ def build():
     # The Spanish homepage is the editable source. Avoid accumulating generated metadata.
     es = ensure_head(BeautifulSoup(Path("index.html").read_text(encoding="utf-8"), "html.parser"))
     home_copy(es)
-    featured_home(es)
-    film = es.select_one("#film")
-    film["src"] = "media/editions/es/twin.mp4"
-    film["poster"] = "media/editions/es/twin.jpg"
-    if not film.select_one("track"):
-        film.append(es.new_tag("track", attrs={"kind": "captions", "srclang": "es",
-            "label": "Guía visual en español", "src": "media/editions/es/twin.vtt"}))
-    for video in es.select("details video[data-poster]"):
-        video["src"] = "media/editions/es/plantilla.mp4"
-        video["data-poster"] = "media/editions/es/plantilla.jpg"
-        video["aria-label"] = "Selección de plantilla de FC Assistant"
-        video["data-aria-en"] = "FC Assistant squad selection"
-        if not video.select_one("track"):
-            video.append(es.new_tag("track", attrs={"kind": "captions", "srclang": "es",
-                "label": "Guía visual en español", "src": "media/editions/es/plantilla.vtt"}))
-        details = video.find_parent("details")
-        if not details.select_one(".squad-video-guide"):
-            guide = es.new_tag("p", attrs={"class": "squad-video-guide"})
-            link = es.new_tag("a", href="projects/fc-assistant/animation/")
-            link["class"] = "link"
-            link["data-en"] = "Read the squad selection video guide"
-            link.string = "Leer la guía del vídeo de selección"
-            guide.append(link)
-            details.append(guide)
-    if not es.select_one('script[src="clips-data.js"]'):
-        script = es.new_tag("script", src="clips-data.js")
-        es.select_one('script[src="cinema.js"]').insert_before(script)
+    general_home(es)
     es.select_one("#lang")["aria-label"] = "EN · Leer en inglés"
     es.select_one(".cvtop p").string = "PDF diseñados · Versiones ATS disponibles"
     es.select_one(".cvtop p")["data-en"] = "Designed PDFs · ATS versions available"
@@ -285,11 +263,8 @@ def build():
             extra = ""
             if slug == "fc-assistant":
                 extra = '<p><a href="https://doi.org/10.1007/978-3-032-10489-2_41">DOI · IDEAL 2025</a></p>'
-                example = ("With two places and a budget of 10 k, no pair is feasible. The cheapest pair in the demo costs 57 k: 21 k for Morata and 36 k for Álvarez. These are editable example values."
-                    if i else "Con dos plazas y 10 k de presupuesto no hay pareja viable. La pareja más barata de la demo cuesta 57 k, 21 k de Morata y 36 k de Álvarez. Son valores de ejemplo editables.")
-                label = "Budget example" if i else "Ejemplo de presupuesto"
                 animation = "View the explanatory animation" if i else "Ver la animación explicativa"
-                extra += f'<section><h2>{label}</h2><p>{example}</p><p><a href="{root}projects/fc-assistant/animation/{("en/" if i else "")}">{animation}</a></p></section>'
+                extra += f'<p><a href="{root}projects/fc-assistant/animation/{("en/" if i else "")}">{animation}</a></p>'
             if slug == "citybrain":
                 extra = '<p><a href="https://www.innovasur.com/noticias/citybrain-primera-plataforma-smartcity-nocode/">' + ("Innovasur: CityBrain overview" if i else "Innovasur: información sobre CityBrain") + '</a></p>'
                 extra += '<p><a href="https://www.juntadeandalucia.es/datosabiertos/portal/dataset/datos-espaciales-de-referencia-andalucia-dera">' + ("DERA · Public data source" if i else "DERA · Fuente pública de datos") + '</a></p>'
@@ -310,7 +285,7 @@ def build():
             home = root + ("en/" if i else "")
             label = "Back to portfolio" if i else "Volver al porfolio"
             toggle = "../" if i else "en/"
-            html = f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(titles[i])} · {escape(subtitles[i])} | Juan Carlos Vargas Camacho</title><meta name="description" content="{escape(subtitles[i])} · Juan Carlos Vargas Camacho"><link rel="stylesheet" href="{root}style.css"></head><body><a class="skip" href="#main">{("Skip to content" if i else "Saltar al contenido")}</a><header><div class="wrap bar"><a class="brand" href="{home}">JCVCICT</a><a href="{toggle}" lang="{("es" if i else "en")}">{("ES" if i else "EN")}</a></div></header><main id="main" class="wrap block case"><a class="link" href="{home}">{label}</a><h1>{escape(titles[i])}</h1><p>{escape(subtitles[i])}</p>{sections}{extra}</main><footer class="wrap">© 2026 Juan Carlos Vargas Camacho</footer></body></html>'
+            html = f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(titles[i])} · {escape(subtitles[i])} | Juan Carlos Vargas Camacho</title><meta name="description" content="{escape(subtitles[i])} · Juan Carlos Vargas Camacho"><link rel="stylesheet" href="{root}style.css"></head><body><a class="skip" href="#main">{("Skip to content" if i else "Saltar al contenido")}</a><header><div class="wrap bar"><a class="brand" href="{home}">JCVCICT</a><a href="{toggle}" lang="{("es" if i else "en")}">{("ES" if i else "EN")}</a></div></header><main id="main" class="wrap block case"><a class="link" href="{home}">{label}</a><h1>{escape(titles[i])}</h1><p>{escape(subtitles[i])}</p>{demo_markup(slug, lang)}{sections}{extra}</main><footer class="wrap">© 2026 Juan Carlos Vargas Camacho</footer></body></html>'
             s = BeautifulSoup(html, "html.parser")
             if slug == "match-intelligence":
                 video_context(s, root, "twin", lang, video_timing)
