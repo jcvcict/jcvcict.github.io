@@ -4,6 +4,8 @@ import {clone} from './vendor/football/SkeletonUtils.js';
 import {addField} from './pitch-demo.js';
 import {addStadium,lightScene} from './stadium-scene.js';
 import {createTrackingCamera,setupViewerFocus} from './tracking-camera.js';
+import {addMappedStadium} from './mapped-stadium.js';
+import {poseRig,restorePose,applyPose} from './pose-retarget.js';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export async function initRealPitch(section,en){
@@ -13,11 +15,13 @@ export async function initRealPitch(section,en){
   const speed=q('[data-speed]'),labels=q('[data-labels]');
   const loading=document.createElement('p');loading.className='pitch-loading';
   loading.textContent=tr('Cargando campo y jugadores 3D…','Loading 3D pitch and players…');stage.append(loading);
-  const [gltf,track,footage,calibration]=await Promise.all([
+  const [gltf,track,footage,calibration,stadiums,poses]=await Promise.all([
     new GLTFLoader().loadAsync(new URL('./vendor/football/player-low.glb',import.meta.url).href),
     fetch(new URL('./content/match-tracking.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Tracking unavailable');return r.json();}),
     fetch(new URL(video.dataset.src,document.baseURI)).then(r=>{if(!r.ok)throw Error('Footage unavailable');return r.blob();}),
-    fetch(new URL('./content/match-camera.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Camera calibration unavailable');return r.json();})
+    fetch(new URL('./content/match-camera.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Camera calibration unavailable');return r.json();}),
+    fetch(new URL('./content/match-stadiums.json',import.meta.url)).then(r=>r.json()).catch(()=>({})),
+    fetch(new URL('./content/match-pose.json',import.meta.url)).then(r=>r.json()).catch(()=>null)
   ]);
   // A local blob supports precise seeking even on hosts without HTTP range requests.
   video.src=URL.createObjectURL(footage);
@@ -28,7 +32,9 @@ export async function initRealPitch(section,en){
   loading.remove();stage.append(renderer.domElement);
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,500);
   lightScene(scene);addField(scene);
-  const beforeStadium=new Set(scene.children);addStadium(scene);
+  const beforeStadium=new Set(scene.children);
+  const mapped=stadiums['Nuevo Estadio Municipal de La Victoria'];
+  if(mapped)addMappedStadium(scene,mapped);else addStadium(scene);
   const stadiumMaterials=new Set();
   for(const object of scene.children)if(!beforeStadium.has(object))object.traverse(o=>{
     if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])stadiumMaterials.add(m);
@@ -76,7 +82,7 @@ export async function initRealPitch(section,en){
       const canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;
       const texture=new THREE.CanvasTexture(canvas),tag=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,depthTest:false}));
       tag.position.y=2.2;tag.scale.set(.62,.62,.62);group.add(tag);
-      actor={root,group,mixer,actions,tag,canvas,texture,team,used:false,mode:''};
+      actor={root,group,mixer,actions,tag,canvas,texture,team,rig:poseRig(root),used:false,mode:''};
       pool.push(actor);scene.add(group);
     }
     actor.used=true;actor.group.visible=true;actor.id=id;
@@ -111,7 +117,12 @@ export async function initRealPitch(section,en){
       if(velocity>.25)actor.group.rotation.y=Math.atan2(dx,dz);
       actor.tag.visible=labels.checked;
       setAction(actor,velocity>4.5?'sprint':velocity>.5?'jog':'idle');
-      actor.mixer.update(dt);
+      restorePose(actor.rig);actor.mixer.update(dt);
+      if(section.dataset.poseDriven==='true'&&poses){
+        const frame=poses.frames[Math.min(poses.frames.length-1,Math.floor(t*poses.fps))];
+        const joints=frame?.[1].find(([key])=>key==='v'+id)?.[1];
+        applyPose(actor.rig,joints);
+      }
     }
     if(a.ball){
       const next=b.ball||a.ball;ball.visible=true;

@@ -365,6 +365,8 @@ def build():
     from xml.sax.saxutils import escape as xml_escape
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{xml_escape(ORIGIN+p)}</loc></url>" for p in paths) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}sitemap.xml\n")
+    from install_match_explorer import install
+    install()
 
 if __name__ == "__main__":
     build()
