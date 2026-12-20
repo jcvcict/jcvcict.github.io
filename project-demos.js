@@ -3,7 +3,11 @@ for(const section of document.querySelectorAll('[data-demo]')){
   const kind=section.dataset.demo;
   try{
     if(kind==='pitch'){
-      const {initPitch}=await import('./pitch-demo.js');initPitch(section,en);
+      if(section.dataset.mode==='tracking'&&section.querySelector('[data-match-video]')){
+        const {initRealPitch}=await import('./real-pitch.js');await initRealPitch(section,en);
+      }else{
+        const {initPitch}=await import('./pitch-demo.js');initPitch(section,en);
+      }
     }else if(kind==='squad'){
       const {initSquad}=await import('./squad-demo.js');initSquad(section,en);
     }else if(kind==='data'){

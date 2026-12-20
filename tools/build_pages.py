@@ -33,7 +33,7 @@ def seek_control(s, root, english, time):
 
 def video_context(s, root, slug, lang, editorial):
     english = lang == "en"
-    video = s.video
+    video = s.figure.video
     video["poster"] = root + "media/editions/" + lang + "/" + slug + ".jpg"
     track = s.new_tag("track", attrs={
         "kind": "captions", "srclang": lang,
@@ -305,12 +305,6 @@ def build():
                 heading = s.new_tag("h2")
                 heading.string = "Match footage and digital views" if i else "Vídeo del partido y vistas digitales"
                 figure.insert(0, heading)
-                guide = figure.find_next_sibling("section")
-                seek = s.select_one("[data-seek]")
-                demo = s.select_one("[data-demo]")
-                for node in (figure, seek, guide):
-                    if node:
-                        demo.insert_before(node.extract())
             icon = s.new_tag("link", rel="icon", href=root+"favicon.svg", type="image/svg+xml")
             s.head.append(icon)
             seo(s, path, alt)

@@ -1,0 +1,1204 @@
+/* Estilos generales del modal */
+.modal {
+  padding: 10px;
+  border-radius: 15px;
+  width: 1500px;
+  height: 740px;
+  box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.5);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  border: 1px solid rgba(49, 236, 86, 0.2);
+}
+
+/* Estilos del encabezado del modal */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: linear-gradient(to right, #31ec56, #2bd350);
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header p {
+  font-size: 24px;
+  font-weight: bold;
+  color: #121212;
+  letter-spacing: 1px;
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header button {
+  background: #121212;
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header button:hover {
+  background-color: #ef036c;
+  transform: rotate(90deg);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos de la interfaz principal */
+.interfaz {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding: 20px;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Estilos de la sección izquierda */
+.seccion-izquierda {
+  display: flex;
+  flex-direction: column;
+  width: 35%;
+  height: 95%;
+  background-color: #121212;
+  border-radius: 12px;
+  padding:0px;
+  margin: 0;
+  border: 2px solid rgba(49, 236, 86, 0.3);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Estilos de la sección derecha */
+.seccion-derecha {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 65%;
+  height: 95%;
+  background-color: #121212;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 0;
+  gap: 15px;
+  border: 2px solid rgba(49, 236, 86, 0.3);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+/* Estilos del buscador de jugadores */
+.buscador-jugadores {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  overflow-y: hidden;
+}
+
+.seccion-buscador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 15px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(49, 236, 86, 0.2);
+}
+
+.caja-navegacion {
+  background-color: #121212;
+  border-radius: 10px;
+  width: 100%;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(49, 236, 86, 0.2);
+}
+
+.seccion-buscador input {
+  width: 80%;
+  height: 40px;
+  font-size: 16px;
+  padding: 5px 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.seccion-buscador input:focus {
+  outline: none;
+  border-color: #31ec56;
+  box-shadow: 0 0 0 2px rgba(49, 236, 86, 0.3), inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.seccion-buscador p {
+  font-size: 16px;
+  color: #ffffff;
+  margin-right: 10px;
+}
+
+/* Estilos de la lista de jugadores */
+.caja-jugadores {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  border-radius: 10px;
+  background-color: rgba(0, 0, 0, 0.2);
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid rgba(49, 236, 86, 0.2);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #31ec56 #121212;
+}
+
+.rejillas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 15px;
+  padding: 10px;
+}
+
+.rejillas img {
+  height: 150px;
+  width: 110px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  object-fit: cover;
+  border: 2px solid transparent;
+}
+
+.rejillas img:hover {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  border-color: rgba(49, 236, 86, 0.5);
+}
+
+/* Estilos de la navegación */
+.navegacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+  background-color: #121212;
+  border-radius: 10px;
+}
+
+.navegacion button {
+  padding: 10px 20px;
+  background-color: #31ec56;
+  color: #121212;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.navegacion button:hover {
+  background-color: #ee72f8;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.navegacion button.active {
+  background-color: #ee72f8;
+  box-shadow: 0 2px 8px rgba(238, 114, 248, 0.4);
+}
+
+/* Contenedores para prioridades y requisitos */
+.prioridades,
+.requisitos {
+  min-height: 20px;
+  width: 100%;
+}
+
+/* Estilos de las cajas de prioridades y requisitos */
+.caja-prioridades,
+.caja-requisitos {
+  background-color: #121212;
+  border-radius: 12px;
+  padding: 20px;
+  color: #ffffff;
+  font-size: 16px;
+  display: grid;
+  grid-template-columns: 0.4fr 1fr;
+  min-height: 400px;
+  gap: 20px;
+  border: 1px solid rgba(49, 236, 86, 0.2);
+  
+  height: 100%;
+}
+
+.prioridades-aniadidas,
+.menu-prioridades {
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid rgba(49, 236, 86, 0.2);
+  max-height: 100%;
+}
+
+.menu-prioridades {
+  width: 100%;
+}
+
+/* Estilos para las cabeceras fijas */
+.prioridades-aniadidas .titulo,
+.menu-prioridades .titulo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  border-radius: 12px 12px 0 0;
+  background-color: #31ec56;
+  font-size: 18px;
+  font-weight: bold;
+  color: #121212;
+  letter-spacing: 1px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.prioridades-aniadidas {
+  width: 100%;
+}
+
+/* Estilos mejorados para el menú desplegable con scroll */
+.scroll-elementos {
+  max-height: calc(100% - 50px);
+  overflow-y: auto;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #31ec56 #121212;
+  width: 100%;
+}
+
+/* Estilos para la barra de desplazamiento */
+.scroll-elementos::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll-elementos::-webkit-scrollbar-track {
+  background: #121212;
+  border-radius: 10px;
+}
+
+.scroll-elementos::-webkit-scrollbar-thumb {
+  background-color: #31ec56;
+  border-radius: 10px;
+  border: 2px solid #121212;
+}
+
+.scroll-elementos::-webkit-scrollbar-thumb:hover {
+  background-color: #ee72f8;
+}
+
+.seccion-categoria {
+  padding: 10px;
+  width: 100%;
+}
+
+.scroll-elementos .categoria {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 5px;
+}
+
+.scroll-elementos .categoria .categoria-contenido {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.categoria-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  width: 100%;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.subcategoria-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px 10px 25px;
+  width: 100%;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-size: 14px;
+}
+app-grafico-spider-comparativo {
+  width: 100% !!important;
+  height: 100% !!important;
+}
+/* Cabeceras fijas para listas */
+.cabecera-prioridades,
+.cabecera-requisitos {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #121212;
+  border-bottom: 2px solid #31ec56;
+  display: grid;
+  padding: 12px 15px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.cabecera-prioridades {
+  grid-template-columns: 0.2fr 0.8fr 0.1fr;
+}
+
+.cabecera-requisitos {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.lista-requisitos,
+.lista-prioridades {
+  overflow-y: auto;
+    scrollbar-width: thin;
+  scrollbar-color: #31ec56 #121212;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 50px);
+  
+  width: 100%;
+}
+
+.lista-contenido {
+  max-height: 100%;
+
+  width: 100%;
+  padding: 10px;
+  color:white !important;
+}
+
+.lista-contenido::-webkit-scrollbar {
+  width: 8px;
+}
+
+.lista-contenido::-webkit-scrollbar-track {
+  background: #121212;
+  border-radius: 10px;
+}
+
+.lista-contenido::-webkit-scrollbar-thumb {
+  background-color: #31ec56;
+  border-radius: 10px;
+  border: 2px solid #121212;
+}
+
+.lista-contenido::-webkit-scrollbar-thumb:hover {
+  background-color: #ee72f8;
+}
+
+/* ESTRUCTURA MEJORADA PARA PRIORIDADES */
+.prioridad {
+  display: grid;
+  grid-template-columns: 0.1fr 1fr 0.1fr;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  padding: 12px;
+  align-items: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(49, 236, 86, 0.1);
+ 
+}
+
+.prioridad-slider{
+  /* border: white inset; */
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.prioridad:hover {
+  background-color: rgba(49, 236, 86, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  border-color: rgba(49, 236, 86, 0.3);
+}
+
+.borra-prioridad{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.prioridad-botones{
+  display: grid;
+  height: 100%;
+  width: 100%;
+  grid-template-columns: 0.5fr 0.5fr;
+  gap:10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.prioridad-titulo {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: #31ec56;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.prioridad-contenido {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+
+}
+
+/* Estilos para requisitos */
+.requisito {
+  display: grid;
+  grid-template-columns: 0.3fr 1fr 0.1fr;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  padding: 12px;
+  align-items: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(49, 236, 86, 0.1);
+}
+
+.requisito:hover {
+  background-color: rgba(49, 236, 86, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  border-color: rgba(49, 236, 86, 0.3);
+}
+
+.requisito p {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: #31ec56;
+  text-align: center;
+}
+
+/* Estilos para los elementos seleccionados */
+.categoria-esta-seleccionada {
+  background-color: rgba(49, 236, 86, 0.2);
+  border-left: 4px solid #31ec56;
+}
+
+.siguiente-de-categoria-esta-seleccionada {
+  border-top: 1px solid rgba(49, 236, 86, 0.2);
+}
+
+.categoria-titulo:hover {
+  background-color: rgba(49, 236, 86, 0.1);
+}
+
+.subcategoria-esta-seleccionada {
+  background-color: rgba(238, 114, 248, 0.2);
+  border-left: 4px solid #ee72f8;
+}
+
+.siguiente-de-subcategoria-esta-seleccionada {
+  border-top: 1px solid rgba(238, 114, 248, 0.1);
+}
+
+.subcategoria-titulo:hover {
+  background-color: rgba(238, 114, 248, 0.1);
+}
+
+#elemento {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 8px 15px 8px 35px;
+  font-size: 13px;
+}
+
+#elemento:hover {
+  background-color: rgba(239, 3, 108, 0.1);
+}
+
+/* Estilos para selectores y sliders */
+
+
+.selector-nominal {
+  height: 38px;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #121212 !important;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  max-width: 100%;
+  margin: 4px;
+}
+
+.selector-nominal img {
+  height: 25px;
+  width: 30px;
+  object-fit: cover;
+}
+
+.selector-nominal .opcion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  transition: all 0.3s ease;
+  gap: 10px;
+}
+
+.selector-nominal .opcion:hover {
+  background-color: rgba(49, 236, 86, 0.1);
+}
+
+.selector-nominal .opcion p {
+  width: 100%;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.opcion-seleccionada {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  width: 100%;
+  padding: 0 10px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.opcion-seleccionada p {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 30px); /* Ajustar según el tamaño de la imagen */
+}
+
+/* Estilos para el selector numérico */
+.selector-numerico {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.selector-numerico .selector-nominal {
+  flex: 1;
+}
+
+.selector-numerico .input-numerico {
+  flex: 1;
+  background-color: #121212;
+  color: #ffffff;
+  border-radius: 8px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 10px;
+  text-align: center;
+}
+
+.selector-numerico .input-numerico:focus {
+  outline: none;
+  border-color: #31ec56;
+}
+
+/* Estilos para el toggle de tipo de criterio */
+.tipo-prioridad {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.toggle-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.toggle-container button {
+  width: 100%;
+  padding: 8px;
+  background-color: rgba(49, 236, 86, 0.2);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-container button:hover {
+  background-color: rgba(49, 236, 86, 0.4);
+}
+
+/* Botones de acción */
+.prioridad-accion,
+.requisito-accion {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 20px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  background-color: rgba(239, 3, 108, 0.1);
+}
+
+.prioridad-accion:hover,
+.requisito-accion:hover {
+  background-color: rgba(239, 3, 108, 0.3);
+  color: #ef036c;
+  transform: rotate(90deg);
+}
+
+/* Estilos para el gráfico de sectores y la imagen del jugador */
+.grafico-sectores,
+.imagen-jugador-izquierda {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.imagen-jugador-izquierda img {
+  max-height: 80%;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.5s ease;
+  border: 2px solid rgba(49, 236, 86, 0.3);
+}
+
+.imagen-jugador-izquierda app-grafico-spider-comparativo {
+  width: 500px !important;
+  height: 580px !important;
+}
+
+.imagen-jugador-izquierda p {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  border-radius: 8px;
+  max-width: 90%;
+}
+
+/* Estilos para el contenedor de comparación */
+.comparacion-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(18, 18, 18, 0.9);
+  border-radius: 12px;
+  padding: 15px;
+  animation: fadeIn 0.3s ease;
+  z-index: 5;
+  border: 2px solid rgba(49, 236, 86, 0.3);
+}
+
+.texto-comparativo {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 10px 15px;
+  border-radius: 8px;
+  max-width: 90%;
+  border: 1px solid rgba(49, 236, 86, 0.2);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.7;
+    box-shadow: 0 0 15px rgba(49, 236, 86, 0.5);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 25px rgba(49, 236, 86, 0.8);
+  }
+  100% {
+    opacity: 0.7;
+    box-shadow: 0 0 15px rgba(49, 236, 86, 0.5);
+  }
+}
+
+.fade {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Estilos para jugador seleccionado */
+.jugador-seleccionado {
+  position: relative;
+}
+
+.jugador-seleccionado::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(49, 236, 86, 0.3);
+  border-radius: 10px;
+  pointer-events: none;
+  box-shadow: 0 0 15px rgba(49, 236, 86, 0.5);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+/* Estilos para los elementos ng-select */
+::ng-deep .ng-select .ng-select-container {
+  background-color: #121212 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  width: 100% !important;
+   border-radius: 10px !important;
+  /* overflow: hidden !important; */
+}
+
+
+::ng-deep .ng-select .ng-value-container {
+  /* overflow: hidden !important; */
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+::ng-deep .ng-select .ng-value {
+  max-width: 100% !important;
+  /* overflow: hidden !important; */
+  text-overflow: ellipsis !important;
+}
+
+::ng-deep .ng-dropdown-panel {
+  background-color: #1a1a1a !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+::ng-deep .ng-option {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  /* padding: 8px 10px !important; */
+}
+
+::ng-deep .ng-option.ng-option-selected {
+  background-color: rgba(49, 236, 86, 0.2) !important;
+}
+
+::ng-deep .ng-option:hover {
+  background-color: rgba(49, 236, 86, 0.1) !important;
+}
+
+/* Estilos para ngx-slider */
+::ng-deep .ngx-slider {
+  margin: 0 !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  /* border: red inset !important; */
+}
+
+::ng-deep .ngx-slider .ngx-slider-bar {
+  background: #333333 !important;
+  height: 4px !important;
+   /* border: red inset !important; */
+   top: 42px !important;
+
+}
+
+::ng-deep .ngx-slider .ngx-slider-selection {
+  background: #31ec56 !important;
+  
+}
+
+::ng-deep .ngx-slider .ngx-slider-pointer {
+  background-color: #31ec56 !important;
+  width: 16px !important;
+  height: 16px !important;
+  top: 12px !important;
+}
+
+::ng-deep .ngx-slider .ngx-slider-pointer:after {
+  background: #ffffff !important;
+  width: 6px !important;
+  height: 6px !important;
+  top: 5px !important;
+  left: 5px !important;
+}
+
+::ng-deep .ngx-slider .ngx-slider-bubble {
+  color: #ffffff !important;
+  font-size: 12px !important;
+  top: -9px !important;
+}
+
+::ng-deep .ngx-slider .ngx-slider-limit {
+  color: #aaaaaa !important;
+  top: -6px !important;
+  /* border: red inset !important; */
+}
+
+::ng-deep .ngx-slider .ngx-slider-tick {
+  background: #aaaaaa !important;
+  
+}
+
+/* Estilos responsivos */
+@media (max-width: 1500px) {
+  .modal {
+    width: 90%;
+    height: auto;
+    max-height: 90vh;
+  }
+}
+
+@media (max-width: 1200px) {
+  .modal {
+    width: 95%;
+    height: auto;
+    max-height: 90vh;
+  }
+
+  .interfaz {
+    flex-direction: column;
+    height: auto;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .seccion-izquierda,
+  .seccion-derecha {
+    width: 100%;
+    height: auto;
+  }
+
+  .seccion-izquierda {
+    margin-bottom: 20px;
+    min-height: 400px;
+    max-height: 500px;
+  }
+
+  .rejillas {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+
+  .rejillas img {
+    height: 120px;
+    width: 90px;
+  }
+
+  .prioridad-contenido {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .prioridad {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .prioridad-titulo {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal {
+    width: 100%;
+    height: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+    padding: 5px;
+  }
+
+  .modal-header {
+    padding: 10px;
+  }
+
+  .modal-header p {
+    font-size: 18px;
+  }
+
+  .navegacion button {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .rejillas {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+  }
+
+  .rejillas img {
+    height: 100px;
+    width: 75px;
+  }
+
+  .imagen-jugador-izquierda img {
+    max-height: 60%;
+  }
+
+  .seccion-izquierda {
+    min-height: 350px;
+  }
+
+  .caja-prioridades,
+  .caja-requisitos {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .prioridad-contenido {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .prioridad {
+    grid-template-columns: 1fr;
+    padding: 15px;
+  }
+
+  .prioridad-titulo {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-header p {
+    font-size: 16px;
+  }
+
+  .navegacion {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .navegacion button {
+    width: 100%;
+  }
+
+  .rejillas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rejillas img {
+    height: 90px;
+    width: 70px;
+  }
+
+  .imagen-jugador-izquierda img {
+    max-height: 60%;
+  }
+
+  .scroll-elementos {
+    max-height: 300px;
+  }
+
+  .lista-contenido {
+    max-height: 200px;
+  }
+
+  .seccion-izquierda {
+    min-height: 300px;
+  }
+}
+
+/* Mejoras para la interacción táctil en dispositivos móviles */
+@media (hover: none) {
+  .rejillas img:hover {
+    transform: none;
+  }
+
+  .categoria-titulo:hover,
+  .subcategoria-titulo:hover {
+    background-color: transparent;
+  }
+
+  .navegacion button,
+  .selector-nominal,
+  input,
+  button {
+    min-height: 44px;
+  }
+
+  .rejillas img,
+  .categoria-titulo,
+  .subcategoria-titulo,
+  button {
+    transition: none;
+  }
+
+  /* Añadir estado activo para feedback táctil */
+  .rejillas img:active,
+  button:active,
+  .categoria-titulo:active,
+  .subcategoria-titulo:active {
+    opacity: 0.7;
+  }
+}
+
+/* --- Ajustes para que el slider no desborde --- */
+
+/* 1) Aseguramos que el contenedor del selector sea flex y reparta bien el espacio */
+.selector {
+  display: flex;
+  align-items: center;    /* centra verticalmente */
+  gap: 10px;               /* separa elementos */
+  width: 100%;
+  padding: 0 5px;          /* opcional: un poquito de padding lateral */
+  box-sizing: border-box;  /* para que padding no amplíe el ancho */
+  height: 100%;
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* 2) Hacemos que el ngx-slider ocupe todo el espacio disponible */
+::ng-deep .ngx-slider {
+  flex: 1;                   /* crece para llenar el contenedor */
+  width: auto !important;    /* anula width fijo */
+  margin: 0 !important;      /* quita márgenes extra */
+  padding-bottom: 40px;      /* deja espacio abajo para la burbuja */
+  box-sizing: border-box;
+}
+
+/* 3) Nos aseguramos de que la barra del slider use el 100% del ancho posible */
+::ng-deep .ngx-slider .ngx-slider-bar {
+  width: 100% !important;
+}
+
+/* 4) Ajuste de la posición de la burbuja y límites para que no se corten */
+::ng-deep .ngx-slider .ngx-slider-bubble,
+::ng-deep .ngx-slider .ngx-slider-limit {
+  bottom: -35px !important;  /* baja la burbuja/límite para que quepa */
+}
+
+/* 5) (Opcional) Si quieres un máximo al selector nominal, evita que lo desborde */
+.selector-nominal {
+  min-width: 120px;/* evita que se encoja demasiado */
+  box-sizing: border-box;
+  width: 100%;
+  color: white;
+}
+
+
+
+
+.criterio-coste{
+  width: 100% ;
+  padding: 8px;
+  background-color:#ef036d4f !important;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2)!important;
+}
+.criterio-coste:hover {
+  background-color: #ef036d85 !important;
+}
+
+.icono p{
+  font-size: 30px;
+}

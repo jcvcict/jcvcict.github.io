@@ -1,0 +1,28 @@
+<div class="grafico-container">
+  <div class="grafico-header">
+    <h3 class="grafico-titulo">{{ titulo }}</h3>
+    <div class="grafico-leyenda">
+      <div class="leyenda-item jugador1">
+        <div class="leyenda-color"></div>
+        <span class="leyenda-texto">{{ nombreJugador1 }}</span>
+      </div>
+      <div class="leyenda-item jugador2">
+        <div class="leyenda-color"></div>
+        <span class="leyenda-texto">{{ nombreJugador2 }}</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="grafico-content">
+    <div class="spider-chart" #chartContainer></div>
+  </div>
+
+  <div class="grafico-overlay" *ngIf="!dataJugador1 || !dataJugador2 || dataJugador1.length === 0 || dataJugador2.length === 0">
+    <div class="no-data-message">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 19 21 12 17 5 21 12 2"></polygon>
+      </svg>
+      <p>No hay atributos disponibles para mostrar</p>
+    </div>
+  </div>
+</div>

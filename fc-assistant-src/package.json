@@ -1,0 +1,50 @@
+{
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "build:prod": "ng build --configuration=production",
+    "build:docker": "ng build --configuration=production",
+    "test": "ng test",
+    "lint": "ng lint"
+  },
+  "dependencies": {
+    "@angular-slider/ngx-slider": "^19.0.0",
+    "@angular/animations": "^19.2.0",
+    "@angular/cdk": "^19.2.1",
+    "@angular/cli": "^19.2.0",
+    "@angular/common": "19.2.14",
+    "@angular/compiler": "^19.2.0",
+    "@angular/core": "^19.2.0",
+    "@angular/forms": "^19.2.0",
+    "@angular/material": "^19.2.0",
+    "@angular/platform-browser": "19.2.14",
+    "@angular/platform-browser-dynamic": "19.2.14",
+    "@angular/router": "^19.2.0",
+    "@ng-select/ng-select": "^14.2.4",
+    "chart.js": "^4.4.8",
+    "d3": "^7.9.0",
+    "esbuild-wasm": "^0.25.9",
+    "marked": "^15.0.11",
+    "ng2-charts": "^8.0.0",
+    "ngx-markdown": "^19.1.1",
+    "rxjs": "^7.8.0",
+    "socket.io-client": "^4.8.1",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^19.2.0",
+    "@angular/compiler-cli": "^19.2.0",
+    "@types/d3": "^7.4.3",
+    "@types/node": "^22.13.9",
+    "typescript": "5.8.2"
+  },
+  "name": "front-end",
+  "version": "1.0.0",
+  "description": "This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.7.",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

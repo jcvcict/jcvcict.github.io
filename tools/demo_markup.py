@@ -10,13 +10,31 @@ def demo_markup(slug, lang):
         intro = t(
             "Explora un campo 3D con jugadores animados. La escena usa movimientos simulados y sirve para ilustrar el proyecto.",
             "Explore a 3D pitch with animated players. The scene uses simulated movement to illustrate the project.")
+        if not simulation:
+            intro = t("Compara el vídeo del partido con los modelos 3D movidos por las posiciones estimadas del seguimiento.",
+                      "Compare match footage with 3D models driven by estimated tracking positions.")
         pressure = (f'<label>{t("Situación", "Situation")} <select data-pressure>'
                     f'<option value="open">{t("Espacio libre", "Open space")}</option>'
                     f'<option value="press">{t("Presión rival", "Opponent pressure")}</option></select></label>'
                     if simulation else "")
+        stage = f'<div class="pitch-stage" data-pitch-stage tabindex="0" aria-label="{t("Campo 3D interactivo", "Interactive 3D pitch")}"></div>'
+        if not simulation:
+            root = "../../../" if en else "../../"
+            stage = f"""<div class="tracking-split">
+              <div><h3>{t("Campo 3D", "3D pitch")}</h3>{stage}</div>
+              <div class="tracking-video"><h3>{t("Vídeo del partido", "Match footage")}</h3>
+                <video data-match-video muted playsinline preload="auto" poster="{root}media/jaen-zaragoza-tracking.jpg"
+                  data-src="{root}media/jaen-zaragoza-tracking.mp4" aria-label="{t("Jaén–Zaragoza, vídeo sincronizado", "Jaén–Zaragoza synchronized footage")}">
+                  <track kind="captions" srclang="{lang}" label="{t("Guía visual", "Visual guide")}" src="{root}media/tracking.{lang}.vtt">
+                </video>
+                <p class="demo-note">{t("Jaén–Zaragoza · vídeo con detecciones", "Jaén–Zaragoza · annotated footage")}</p>
+              </div></div>
+              <label class="tracking-timeline">{t("Tiempo de la jugada", "Sequence time")}
+                <input data-timeline type="range" min="0" max="19.9" step=".1" value="0">
+                <output data-time>0.0 s</output></label>"""
         return f"""<section class="project-demo" id="demo" data-demo="pitch" data-mode="{'simulation' if simulation else 'tracking'}">
           <h2>{title}</h2><p>{intro}</p>
-          <div class="pitch-stage" data-pitch-stage tabindex="0" aria-label="{t('Campo 3D interactivo', 'Interactive 3D pitch')}"></div>
+          {stage}
           <div class="demo-controls">
             <button type="button" class="demo-button" data-play>{t("Pausar", "Pause")}</button>
             <button type="button" class="demo-button" data-reset>{t("Reiniciar", "Reset")}</button>
@@ -29,10 +47,15 @@ def demo_markup(slug, lang):
             <label>{t("Velocidad", "Speed")} <select data-speed><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
             <label><input type="checkbox" data-labels> {t("Números", "Numbers")}</label>{pressure}
           </div>
-          <p class="demo-note">{t("Arrastra para girar la cámara y usa la rueda para acercarte. Los movimientos son ilustrativos.", "Drag to rotate the camera and scroll to zoom. Movements are illustrative.")}</p>
+          <p class="demo-note">{t("Arrastra para girar la cámara y usa la rueda para acercarte. Las posiciones del partido son estimaciones y la escala del campo es aproximada.", "Drag to rotate the camera and scroll to zoom. Match positions are estimates and pitch scale is approximate.") if not simulation else t("Arrastra para girar la cámara y usa la rueda para acercarte. Los movimientos son simulados.", "Drag to rotate the camera and scroll to zoom. Movements are simulated.")}</p>
         </section>"""
     if slug == "fc-assistant":
-        return f"""<section class="project-demo" id="demo" data-demo="squad">
+        return f"""<section class="project-demo" id="fc-assistant-app">
+          <h2>{t("FC Assistant interactivo", "Interactive FC Assistant")}</h2>
+          <p>{t("Abre el creador de plantillas con las formaciones, cartas, prioridades, requisitos y comparación de jugadores de la aplicación original.", "Open the squad builder with formations, cards, priorities, requirements and player comparisons from the original application.")}</p>
+          <a class="demo-button" href="{('../' if en else '')}app/">{t("Abrir FC Assistant", "Open FC Assistant")}</a>
+          <p class="demo-note">{t("La muestra utiliza cartas y precios históricos. Puedes importar tu base local dentro de la aplicación.", "The sample uses historical cards and prices. You can import your local database inside the application.")}</p>
+        </section><details class="project-demo"><summary>{t("Explorar el ejemplo con datos de FMInside", "Explore the FMInside example")}</summary><section class="project-demo" id="demo" data-demo="squad">
           <h2>{t("Crea tu once", "Build your starting eleven")}</h2>
           <p>{t("Elige la formación, fija el presupuesto y ajusta las cualidades que buscas. Pulsa sobre un jugador para ver su ficha.", "Choose a formation, set a budget and adjust the qualities you want. Select a player to view their profile.")}</p>
           <details class="private-import"><summary>{t("Cargar mis datos locales de FMInside", "Load my local FMInside data")}</summary>
@@ -59,7 +82,7 @@ def demo_markup(slug, lang):
           </details>
           <p class="demo-note" data-data-note>{t("Las fotos públicas proceden de Wikimedia Commons. Los atributos y precios iniciales son ejemplos simulados.", "Public photos come from Wikimedia Commons. Initial attributes and prices are simulated examples.")}</p>
           <details><summary>{t("Créditos de las fotos públicas", "Public photo credits")}</summary><div data-photo-credits class="photo-credits"></div></details>
-        </section>"""
+        </section></details>"""
     if slug == "citybrain":
         return f"""<section class="project-demo" id="demo" data-demo="data">
           <h2>{t("Explora un proceso de datos", "Explore a data pipeline")}</h2>

@@ -2,3 +2,7 @@
 /JCVCICT-portfolio-completo (1).zip
 __pycache__/
 *.pyc
+fc-assistant-src/node_modules/
+fc-assistant-src/dist/
+fc-assistant-src/.angular/
+fc-assistant-src/out-tsc/

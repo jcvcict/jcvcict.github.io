@@ -8,7 +8,8 @@ import pymupdf
 root = Path.cwd()
 origin = "https://jcvcict.github.io/"
 errors = []
-pages = [root / "index.html", root / "en/index.html", *root.glob("projects/**/index.html")]
+pages = [root / "index.html", root / "en/index.html", *(p for p in root.glob("projects/**/index.html")
+          if "projects/fc-assistant/app/" not in p.relative_to(root).as_posix())]
 titles, canonicals = set(), set()
 languages = {}
 for page in pages:
@@ -55,7 +56,7 @@ for page in pages:
     if soup.html.get("lang") not in ("es", "en"):
         errors.append(f"{page}: missing language")
     for video in soup.select("video"):
-        if not any(path in video.get("src", "") for path in ("media/editions/", "media/featured/")):
+        if not video.has_attr("data-match-video") and not any(path in video.get("src", "") for path in ("media/editions/", "media/featured/")):
             errors.append(f"{page}: video does not use an edition")
         track = video.select_one('track[kind="captions"]')
         if not track or track.get("srclang") != soup.html.get("lang"):

@@ -1,0 +1,1050 @@
+/* Asegurarse de que los estilos se apliquen correctamente en Angular */
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Estilos generales de la interfaz */
+.interfaz {
+  display: grid;
+  grid-template-columns: 0.8fr 2fr 0.8fr;
+  gap: 20px;
+  height: 100%;
+  padding: 20px;
+  background-color: #151515;
+}
+
+/* Estilos para la ventana modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.hidden {
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Estilos para los paneles laterales */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #1d1c1c;
+  border-radius: 15px;
+  padding: 20px;
+  height: fit-content;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos para widgets */
+.widget {
+  background-color: #f4f4f4;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+}
+
+.widget-header {
+  background-color: #31ec56;
+  color: #151515;
+  padding: 12px 15px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.widget-header h3 {
+  margin: 0;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.widget-header-sticky {
+  position: sticky;
+  top: 0;
+  background-color: #1d1c1c;
+  color: #f4f4f4;
+  padding: 10px;
+  z-index: 10;
+  border-bottom: 2px solid #31ec56;
+}
+
+.widget-header-sticky h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.widget-content {
+  padding: 15px;
+  color: #151515;
+}
+
+.widget-value {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.widget-quimica {
+  color: #151515;
+}
+
+.widget-grafico {
+  height: auto;
+}
+
+/* Estilos para el panel scrollable */
+.panel-scrollable {
+  max-height: 200px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background-color: #f4f4f4;
+}
+
+.panel-content {
+  overflow-y: auto;
+  max-height: calc(200px - 40px);
+  padding: 10px;
+}
+
+.panel-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.panel-content::-webkit-scrollbar-track {
+  background: #ddd;
+  border-radius: 10px;
+}
+
+.panel-content::-webkit-scrollbar-thumb {
+  background-color: #31ec56;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.panel-content::-webkit-scrollbar-thumb:hover {
+  background-color: #ee72f8;
+}
+
+/* Estilos para listas */
+.panel-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.panel-content ul li {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.panel-content ul li:last-child {
+  border-bottom: none;
+}
+
+.panel-content ul li img {
+  width: 30px;
+  height: 20px;
+  object-fit: contain;
+  margin-right: 10px;
+}
+
+.lista-objetos-quimica {
+  display: flex;
+  align-items: center;
+}
+
+.svg-icon {
+  color: #ccc;
+  height: 16px;
+  width: 16px;
+  margin: 0 2px;
+}
+
+.svg-color-ocupado {
+  color: #31ec56;
+}
+
+.svg-separacion {
+  margin-right: 10px;
+}
+
+/* Estilos para el recuadro central */
+.recuadro-central {
+  background-color: #151515;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 600px;
+  background-image: url(../../../public/campo_futbol.png);
+  background-size: 95% auto;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Estilos para el spinner de carga */
+.caja-spinner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(21, 21, 21, 0.7);
+  border-radius: 15px;
+}
+
+.spinner {
+  border: 10px solid rgba(255, 255, 255, 0.1);
+  border-top: 10px solid #31ec56;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Estilos para la formación */
+.esquema {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  position: relative;
+  /* border: inset red; */
+  margin-left: 15% ;
+  margin-right:15% ;
+ 
+}
+
+.recuadro-equipo {
+  position: relative;
+  width: 120px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  
+}
+
+.recuadro-equipo:hover {
+  transform: scale(1.1);
+  z-index: 10;
+}
+
+.recuadro-equipo img {
+  width: 100px;
+  height: 130px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.recuadro-equipo img.seleccionado {
+  box-shadow: 0 0 0 3px #31ec56, 0 0 15px #31ec56;
+  transform: scale(1.05);
+}
+
+.texto-posicion {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(21, 21, 21, 0.7);
+  color: #f4f4f4;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.numero-posicion {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  background-color: #31ec56;
+  color: #151515;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.precio-jugador {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  background-color: #ee72f8;
+  color: #151515;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.botones-jugador {
+  position: absolute;
+  /* bottom: -40px; */
+  left: 180px;
+  /* left: 50%; */
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 120px;
+  z-index: 20;
+  border: #31ec56  5px;
+  /* background-color: #151515; */
+  padding: 5px;
+}
+
+.botones-jugador button {
+  background-color: #31ec56;
+  color: #151515;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.botones-jugador button:hover {
+  background-color: #ee72f8;
+}
+
+/* Estilos para los gráficos */
+.grafico-sectores {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.botones-grafico-spider {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+.botones-grafico-spider button {
+  background-color: #151515;
+  color: #f4f4f4;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.botones-grafico-spider button:hover {
+  background-color: #31ec56;
+  color: #151515;
+}
+
+/* Estilos para el panel derecho */
+.panel-derecho .widget {
+  margin-bottom: 20px;
+}
+
+.widget-construir .widget-header,
+.widget-ajustes .widget-header {
+  background-color: #31ec56;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.info-label {
+  font-weight: bold;
+}
+
+.precio-actual {
+  color: #31ec56;
+  font-weight: bold;
+}
+
+.input-container {
+  width: 100px;
+}
+
+.precio-input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.ajuste-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.ajuste-label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.formacion-select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.btn-construir,
+.btn-reset {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.btn-construir {
+  background-color: #31ec56;
+  color: #151515;
+  margin-top: 10px;
+}
+
+.btn-reset {
+  background-color: #ef036c;
+  color: #f4f4f4;
+}
+
+.btn-construir:hover,
+.btn-reset:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Estilos para las diferentes formaciones */
+.formacion352 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-areas:
+    ". p10 . p11 ."
+    "p5 p6 p7 p8 p9"
+    ". p2 p3 p4 ."
+    ". . p1 . .";
+}
+
+.formacion442 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-areas:
+    ". p10 . p11 ."
+    "p6 p7 . p8 p9"
+    "p2 p3 . p4 p5"
+    ". . p1 . .";
+}
+.formacion442 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-areas:
+    ". p10 . p11 ."
+    "p6 p7 . p8 p9"
+    "p2 p3 . p4 p5"
+    ". . p1 . .";
+  /* row-gap: 10px; Ajusta espacio entre todas las filas */
+}
+
+.formacion442 .p10 {
+  margin-top: 50px !important; /* separa más al portero */
+}
+.formacion442 .p7 {
+  margin-top: 50px !important; /* separa más al portero */
+}
+.formacion442 > .p3 {
+  margin-top: 50px; /* separa más al portero */
+}
+.formacion442 > .p11 {
+  margin-top: 50px; /* separa más al portero */
+}
+.formacion442 > .p8 {
+  margin-top: 50px; /* separa más al portero */
+}
+.formacion442 > .p4 {
+  margin-top: 50px; /* separa más al portero */
+}
+
+.formacion433 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-areas:
+    ". p9 p10 p11 ."
+    ".  p6 p7 p8  ."
+    "p2 p3 . p4 p5"
+    ". . p1 . .";
+}
+
+.formacion3421 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  grid-template-areas:
+    ". .  p11  . ."
+    ". p9  .  p10 ."
+    "p5 p6 . p7 p8"
+    ". p2  p3  p4 ."
+    ". .  p1  . .";
+}
+
+.formacion343 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-areas:
+    ". p9  p10  p11 ."
+    "p5 p6 . p7 p8"
+    ". p2  p3  p4 ."
+    ". .  p1  . .";
+}
+
+.formacion3142 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  grid-template-areas:
+    ". p10  .  p11 ."
+    "p6 p7 . p8 p9"
+    ". . p5 . ."
+    ". p2  p3  p4 ."
+    ". .  p1  . .";
+}
+
+.formacion4141 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  grid-template-areas:
+    ". .  p11  . ."
+    "p7 p8 . p9 p10"
+    ". . p6 . ."
+    "p2 p3 . p4 p5"
+    ". .  p1  . .";
+}
+
+.formacion451 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-areas:
+    ". . p11 . ."
+    "p6 p7 p8 p9 p10"
+    "p2 p3 . p4 p5"
+    ". .  p1  . .";
+}
+
+.formacion4411 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  grid-template-areas:
+    ". . p11 . ."
+    ". . p10 . ."
+    "p6 p7 . p8 p9"
+    "p2 p3 .  p4 p5"
+    ". .  p1  . .";
+}
+
+.formacion523 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-areas:
+    ". p9 p10 p11 ."
+    ". p7 . p8 ."
+    "p2 p3 p4  p5 p6"
+    ". .  p1  . .";
+}
+
+.formacion532 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-areas:
+    ". p10 . p11 ."
+    ". p7 p8 p9 ."
+    "p2 p3 p4  p5 p6"
+    ". .  p1  . .";
+}
+
+.formacion541 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-areas:
+    ". . p11 . ."
+    "p7 p8 . p9 p10"
+    "p2 p3 p4  p5 p6"
+    ". .  p1  . .";
+}
+
+.formacion4312 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  grid-template-areas:
+    ". p10  .  p11 ."
+    ". . p9 . ."
+    ". p6 p7 p8 ."
+    "p2 p3 .  p4 p5"
+    ". .  p1  . .";
+}
+
+.formacion4231 {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  grid-template-areas:
+    ". . p11 . ."
+    ". p8 p9 p10 ."
+    "p6 . . . p7 "
+    "p2 p3 . p4 p5"
+    ". . p1 . .";
+}
+
+/* Estilos responsivos mejorados */
+@media (max-width: 1200px) {
+  .interfaz {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .recuadro-central {
+    order: 1;
+    min-height: 450px;
+    padding: 15px;
+    background-size: 100% auto;
+  }
+
+  .panel-izquierdo {
+    order: 2;
+  }
+
+  .panel-derecho {
+    order: 3;
+  }
+
+  /* Ajustar tamaño de los widgets para mejor visualización */
+  .widget {
+    margin-bottom: 10px;
+  }
+
+  /* Hacer que los paneles laterales se muestren en una fila en tablets */
+  .panel-izquierdo,
+  .panel-derecho {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+  }
+}
+
+/* Ajustes para tablets */
+@media (max-width: 992px) {
+  .recuadro-equipo {
+    width: 100px;
+    height: 130px;
+  }
+
+  .recuadro-equipo img {
+    width: 80px;
+    height: 110px;
+  }
+
+  .botones-jugador {
+    width: 100px;
+  }
+
+  /* Ajustar tamaño de los gráficos */
+  .grafico-sectores {
+    height: 250px;
+  }
+
+  /* Mejorar visualización de botones */
+  .botones-grafico-spider button {
+    padding: 8px 12px;
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+
+  /* Añadir scroll horizontal para formaciones con muchos jugadores */
+  #interfaz {
+    overflow-x: auto;
+    padding: 10px;
+    min-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+/* Ajustes para móviles */
+@media (max-width: 768px) {
+  .interfaz {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  /* Volver a una columna en móviles */
+  .panel-izquierdo,
+  .panel-derecho {
+    grid-template-columns: 1fr;
+  }
+
+  /* Hacer que los widgets sean colapsables en móviles */
+  .widget-header {
+    cursor: pointer;
+    position: relative;
+  }
+
+  .widget-header::after {
+    content: "+";
+    position: absolute;
+    right: 15px;
+    transition: transform 0.3s ease;
+  }
+
+  .widget.collapsed .widget-header::after {
+    transform: rotate(45deg);
+  }
+
+  .widget.collapsed .widget-content {
+    display: none;
+  }
+
+  /* Ajustar tamaño de los elementos de formación */
+  .recuadro-equipo {
+    width: 80px;
+    height: 110px;
+  }
+
+  .recuadro-equipo img {
+    width: 70px;
+    height: 90px;
+  }
+
+  .texto-posicion {
+    font-size: 10px;
+  }
+
+  .numero-posicion {
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+
+  .precio-jugador {
+    font-size: 10px;
+    padding: 1px 4px;
+  }
+
+  /* Mejorar la visualización de botones en móviles */
+  .botones-jugador {
+    width: 80px;
+    bottom: -35px;
+  }
+
+  .botones-jugador button {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+
+  /* Ajustar controles de construcción de equipo */
+  .btn-construir,
+  .btn-reset {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  /* Mejorar visualización de listas */
+  .panel-content ul li {
+    padding: 10px 0;
+  }
+
+  /* Añadir botón flotante para acciones rápidas en móvil */
+  .mobile-action-button {
+    display: block;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #31ec56;
+    color: #151515;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    cursor: pointer;
+  }
+
+  .mobile-action-menu {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    background-color: #1d1c1c;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    display: none;
+  }
+
+  .mobile-action-menu.active {
+    display: block;
+  }
+
+  .mobile-action-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 5px;
+    background-color: #31ec56;
+    color: #151515;
+    border: none;
+    border-radius: 5px;
+    text-align: left;
+    font-weight: bold;
+  }
+
+  .mobile-action-menu button:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Optimizar visualización de formación en móviles */
+  .recuadro-central {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Mejorar la interacción táctil */
+  .recuadro-equipo:active {
+    transform: scale(1.1);
+  }
+
+  /* Ajustar tamaño de inputs para mejor interacción táctil */
+  input,
+  select,
+  button {
+    min-height: 44px; /* Tamaño mínimo recomendado para elementos táctiles */
+  }
+}
+
+/* Ajustes para móviles pequeños */
+@media (max-width: 480px) {
+  .recuadro-central {
+    min-height: 350px;
+  }
+
+  #interfaz {
+    min-width: 450px;
+    transform: scale(0.9);
+    transform-origin: center top;
+  }
+
+  .widget-header h3 {
+    font-size: 16px;
+  }
+
+  .info-label,
+  .ajuste-label {
+    font-size: 14px;
+  }
+
+  /* Mejorar visualización de gráficos en móviles pequeños */
+  .grafico-sectores {
+    height: 200px;
+  }
+}
+
+/* Añadir clase para widgets colapsables */
+.widget-collapsible .widget-content {
+  transition: max-height 0.3s ease;
+  overflow: hidden;
+}
+
+.widget-collapsible.collapsed .widget-content {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Botón flotante para abrir modal en móviles */
+.mobile-modal-button {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: auto;
+  height: auto;
+  padding: 12px 20px;
+  border-radius: 30px;
+  background-color: #31ec56;
+  color: #151515;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mobile-modal-button:hover,
+.mobile-modal-button:active {
+  background-color: #ee72f8;
+  transform: translateY(-3px);
+}
+
+.mobile-modal-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mejorar la interacción táctil para todos los elementos clickables */
+@media (max-width: 768px) {
+  .recuadro-equipo img,
+  .boton-construir,
+  .btn-reset,
+  .mobile-action-button,
+  .mobile-modal-button,
+  .mobile-action-menu button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent; /* Eliminar el resaltado al tocar */
+    touch-action: manipulation; /* Mejorar rendimiento táctil */
+  }
+
+  /* Aumentar el área táctil para mejor usabilidad */
+  .recuadro-equipo {
+    padding: 5px;
+  }
+
+  /* Hacer que los botones sean más grandes en móvil para facilitar el toque */
+  .botones-jugador button {
+    padding: 8px 12px;
+    min-height: 44px; /* Tamaño mínimo recomendado para elementos táctiles */
+  }
+}
+
+
+.simbolo-no-precio{
+  position: absolute;
+  right: 30px;
+  top: 10px;
+  font-size: 40px;
+  z-index: 2;
+  /* background-color: white;
+  border: inset black;
+  border-radius: 10px; */
+  color: #31ec56;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-content: center;
+}
+.simbolo-no-precio.x-mark {
+  position: relative;
+  overflow: visible;
+}
+
+
+.simbolo-no-precio.x-mark::before,
+.simbolo-no-precio.x-mark::after {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 4px;
+  background-color: #ef036c;
+  left: -10%;
+  top: 50%;
+  border-radius: 2px;
+  box-shadow: 0 0 5px rgba(239, 3, 108, 0.5);
+  z-index: 3;
+}
+
+.simbolo-no-precio.x-mark::before {
+  transform: translateY(-0%) rotate(45deg);
+}
+
+.simbolo-no-precio.x-mark::after {
+  transform: translateY(-0%) rotate(-45deg);
+}/* Strikethrough effect with a different color */
+.simbolo-no-precio::before {
+  content: "";
+  position: absolute;
+  width: 120%; /* Slightly wider than the text */
+  height: 2px; /* Thickness of the line */
+  background-color: #ef036c; /* Magenta color for the strikethrough */
+  left: -10%;
+  top: 65%;
+  transform: translateY(0%) rotate(-30deg); /* Center vertically and add slight angle */
+  border-radius: 2px; /* Rounded ends of the line */
+  box-shadow: 0 0 5px rgba(239, 3, 108, 0.5); /* Subtle glow effect */
+  z-index: 3; /* Ensure it's above the text */
+}

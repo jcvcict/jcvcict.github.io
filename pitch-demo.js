@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three/three.module.min.js';
+import {grassTexture,addStadium,lightScene} from './stadium-scene.js';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const bases = [
@@ -32,11 +33,15 @@ function frameState(t, pressure) {
   return {positions,ball};
 }
 
-function addField(scene) {
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(125,88),
+export function addField(scene) {
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(220,180),
     new THREE.MeshStandardMaterial({color:0x172b23,roughness:1}));
   ground.rotation.x=-Math.PI/2;ground.position.y=-.09;scene.add(ground);
-  const turf=[0x287345,0x307f4b].map(color=>new THREE.MeshStandardMaterial({color,roughness:1}));
+  const grass=grassTexture();
+  const turf=[0xd4e7b5,0xb7d79d].map(color=>{
+    const map=grass.clone();map.repeat.set(2,12);map.needsUpdate=true;
+    return new THREE.MeshStandardMaterial({color,map,roughness:1});
+  });
   for(let i=0;i<14;i++){
     const m=new THREE.Mesh(new THREE.PlaneGeometry(7.5,68),turf[i%2]);
     m.rotation.x=-Math.PI/2;m.position.set(-52.5+3.75+i*7.5,0,0);scene.add(m);
@@ -60,7 +65,7 @@ function addField(scene) {
   for(const sign of [-1,1]) {
     rect(sign*52.5,-20.16,sign*36,20.16);
     rect(sign*52.5,-9.16,sign*47,9.16);spot(sign*41.5,0);
-    ring(sign*41.5,0,9.15,sign<0?-1.0:Math.PI-1.0,2.0);
+    ring(sign*41.5,0,9.15,sign<0?-.99:Math.PI-.99,1.98);
     const goalX=sign*52.5,back=sign*55;
     function rod(a,b,r=.075) {
       const from=new THREE.Vector3(...a),to=new THREE.Vector3(...b),dir=to.clone().sub(from);
@@ -130,9 +135,7 @@ export function initPitch(section,en) {
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));
     renderer.setClearColor(0x101c1b);stage.append(renderer.domElement);
     scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(42,1,.1,500);
-    scene.add(new THREE.HemisphereLight(0xe4f6ff,0x4f6348,2.2));
-    const sun=new THREE.DirectionalLight(0xfff0d7,2.3);sun.position.set(35,80,30);scene.add(sun);
-    addField(scene);players=[];
+    lightScene(scene);addField(scene);addStadium(scene);players=[];
     for(let team=0;team<2;team++)for(let n=1;n<=11;n++){
       const p=makePlayer(team,n);players.push(p);scene.add(p.root);
     }

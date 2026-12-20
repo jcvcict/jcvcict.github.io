@@ -1,0 +1,304 @@
+<div class="modal">
+  <section class="modal-header">
+    <p>BUSCADOR DE JUGADORES {{this.posicion_que_consultamos}}</p>
+    <button (click)="this.close()"> X </button>
+  </section>
+  <div class="interfaz">
+    <section class="seccion-izquierda">
+      <div *ngIf="apartado_seleccionado == 'Prioridades'"  class="grafico-sectores">
+        <app-grafico-de-sectores [(data)]="prioridades_normalizadas" (dataChange)="onPrioridadesChange($event)"></app-grafico-de-sectores>
+      </div>
+      <div *ngIf="apartado_seleccionado == 'Jugadores'" class="imagen-jugador-izquierda">
+        <img *ngIf="this.jugador_en_posicion && this.jugador_en_posicion['_id'] && (this.id_raton_sobre_jugador == -1 || (this.jugador_en_posicion && (this.id_raton_sobre_jugador != -1 && this.jugadores_almacenados[id_raton_sobre_jugador]['_id'] &&  this.jugadores_almacenados[id_raton_sobre_jugador]['_id'] == this.jugador_en_posicion['_id']))) " [src]="foto(this.jugador_en_posicion['_id'])" [@fade]/>
+        <img *ngIf="!this.jugador_en_posicion  && (this.id_raton_sobre_jugador != -1 && this.jugadores_almacenados[this.id_raton_sobre_jugador] && this.jugadores_almacenados[this.id_raton_sobre_jugador]['_id'])" [src]="foto(this.jugadores_almacenados[this.id_raton_sobre_jugador]['_id'])" [@fade]/>
+        <div *ngIf="this.jugador_en_posicion && this.id_raton_sobre_jugador != -1 && this.jugador_en_posicion['_id'] != this.jugadores_almacenados[this.id_raton_sobre_jugador]['_id']" class="comparador">
+          <app-grafico-spider-comparativo [nombreJugador1]="jugador_en_posicion['name']" [nombreJugador2]="this.jugadores_almacenados[this.id_raton_sobre_jugador]['name']"[dataJugador1]="this.get_vector_jugador(jugador_en_posicion,this.obtener_atributos_que_se_estan_comparando())" [dataJugador2]="this.get_vector_jugador(this.jugadores_almacenados[this.id_raton_sobre_jugador],this.obtener_atributos_que_se_estan_comparando())"></app-grafico-spider-comparativo>
+        </div>
+      </div>
+    </section>
+    <section class="seccion-derecha">
+      <div class="caja-navegacion">
+        <nav class="navegacion">
+          <button (click)="cambiar_apartado('Jugadores')">JUGADORES</button>
+          <button (click)="cambiar_apartado('Prioridades')">IMPORTANCIAS</button>
+          <button (click)="cambiar_apartado('Requisitos')">FILTROS</button>
+        </nav>
+      </div>
+      <div *ngIf="this.apartado_seleccionado == 'Jugadores'" class="buscador-jugadores">
+        <div class="caja-jugadores">
+          <div class="seccion-buscador">
+            <p></p>
+            <input (input)="this.obtener_jugadores_2($event)">
+          </div>
+          <ul class="rejillas">
+            <li style="display:flex;flex-direction:column;align-items:center;"
+              *ngFor="let item of jugadores_almacenados | slice:0:16; let index = index">
+            <img  [ngClass]="{'jugador-seleccionado': this.posicion_jugador_seleccionado == index}" [src]="foto(item['_id'])" (click)="escoger_jugador(index)" (dblclick)="escoger_jugador(index)" (mouseover)="this.verImagenJugador(index)" (mouseout)="ocultarImagenJugador()">
+            <p style="color:white">{{item.price}}</p>{{index}}
+          </li>
+          </ul>
+        </div>
+      </div>
+      <div *ngIf="this.apartado_seleccionado == 'Prioridades'" class="prioridades">
+        <div class="caja-prioridades">
+          <div class="menu-prioridades">
+            <p class="titulo">SELECCIONA CARACTERISTICAS</p>
+            <div class="scroll-elementos">
+              <div class="seccion-categoria">
+                <div class="categoria" *ngFor="let categoria of obtener_restricciones(); let pos = index">
+                  <div class="categoria-titulo"
+                    [ngClass]="{
+                      'categoria-esta-seleccionada': categoria_seleccionada === pos,
+                      'siguiente-de-categoria-esta-seleccionada': categoria_seleccionada + 1 === pos && categoria_seleccionada != -1
+                    }">
+                    {{ get_traduccion(categoria.nombre) }}
+                    <span class="icono" *ngIf="!categoria.add">
+                      <img src="./flecha-hacia-abajo.png" alt="Icono desplegable" class="flecha-icono" width="20"
+                        (click)="seleccionar_categoria(pos)" />
+                    </span>
+                    <span class="icono" *ngIf="categoria.add">
+                      <p (click)="seleccionar_prioridad(categoria.nombre,categoria.tipo.toString())">+</p>
+                    </span>
+                  </div>
+      
+                  <!-- Subcategorías -->
+                  <div *ngIf="categoria_seleccionada === pos && !categoria.add" class="categoria-contenido">
+                    <div *ngFor="let subcategoria of obtener_subrestricciones(categoria.nombre); let sub_pos = index">
+                      <div *ngIf="subcategoria.nombre !== 'type' && subcategoria.nombre !== 'add'" 
+                        class="subcategoria-titulo"
+                        [ngClass]="{
+                          'elemento': subcategoria_seleccionada === -1,
+                          'subcategoria-esta-seleccionada': subcategoria_seleccionada === sub_pos,
+                          'siguiente-de-subcategoria-esta-seleccionada': subcategoria_seleccionada + 1 === sub_pos && subcategoria_seleccionada != -1
+                        }">
+                        {{ get_traduccion(subcategoria.nombre) }} 
+                        <span class="icono" *ngIf="!subcategoria.add || obtener_subsubrestricciones(categoria.nombre, subcategoria.nombre).length > 0 ">
+                          <img src="./flecha-hacia-abajo.png" alt="Icono desplegable" class="flecha-icono" width="20"
+                            (click)="seleccionar_subcategoria(sub_pos)" />
+                        </span>
+                        <span class="icono" *ngIf="subcategoria.add">
+                          <p (click)="seleccionar_prioridad(subcategoria.nombre,subcategoria.tipo.toString())">+</p>
+                        </span>
+                      </div>
+      
+                      <!-- Sub-subcategorías -->
+                      <div *ngIf="subcategoria_seleccionada === sub_pos && subcategoria.add" class="categoria-contenido">
+                        <div *ngFor="let elemento of obtener_subsubrestricciones(categoria.nombre, subcategoria.nombre); let sub_pos_2 = index">
+                          <div class="categoria-titulo" id="elemento" (click)="seleccionar_prioridad(elemento.nombre,elemento.tipo.toString())">
+                            {{ get_traduccion(elemento.nombre) }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Sección de prioridades añadidas -->
+          <div class="prioridades-aniadidas">
+            <p class="titulo">IMPORTANCIAS AÑADIDAS</p>
+            <div class="lista-prioridades">
+              <div class="lista-contenido">
+                <!-- Prioridad individual con estructura mejorada -->
+                <div class="prioridad" *ngFor="let categoria of this.prioridades; let pos = index">
+                  <p class="prioridad-titulo">{{get_traduccion(categoria.categoria)}}</p>
+                  <div class="prioridad-contenido">
+                    <!-- Selector nominal -->
+                     <!-- Slider para valor -->
+                    <div class="prioridad-slider">
+                      <ngx-slider [(value)]="prioridades[pos].valor" 
+                        [options]="options_slider"
+                        (valueChange)="onSliderChange($event, pos)">
+                      </ngx-slider>
+                    </div>
+                    <div class="prioridad-botones"> 
+                    <div class="selector" >
+                    <ng-select *ngIf="categoria.tipo === 'Nominal'"
+                      [items]="obtener_opciones_requisito(categoria.categoria)"
+                      bindLabel="label"
+                      bindValue="value"
+                      class="selector-nominal"
+                      [placeholder]="this.obtener_valor_preseleccionado_prioridad(pos)">
+                      <ng-template ng-option-tmp let-item="item" class="item">
+                        <div class="opcion" (click)="selecciona_opcion_nominal_prioridades(item,pos)">
+                          <img [src]="'./' + categoria.categoria + '/' + item.replace('/', '') + '.png'" width="20">
+                          <p>{{ item }}</p>
+                        </div>
+                      </ng-template>
+                      
+                      <ng-template ng-label-tmp let-item="item">
+                        <div class="opcion-seleccionada">
+                          <img [src]="'./' + categoria.categoria + '/' + item.replace('/', '') + '.png'" width="20">
+                          <p>{{ item }}</p>
+                        </div>
+                      </ng-template>
+              
+                      <ng-template ng-placeholder-tmp>
+                        <div class="opcion-seleccionada">
+                          <ng-container>
+                            <ng-container *ngIf="obtener_valor_preseleccionado_prioridad(pos) !== 'Elige'; else elige">
+                              <img [src]="'./' + categoria.categoria + '/' + obtener_valor_preseleccionado_prioridad(pos) + '.png'" width="20" height="10">
+                              <p>{{ obtener_valor_preseleccionado_prioridad(pos) }}</p>
+                            </ng-container>
+                          </ng-container>
+                          <ng-template #elige>
+                            <p>Elige</p>
+                          </ng-template>
+                        </div>
+                      </ng-template>
+                    </ng-select>
+                    </div>
+                    
+                    
+                    
+                    <!-- Toggle de tipo -->
+      
+                    <div class="tipo-prioridad">
+                      <div class="toggle-container">
+                        <button (click)="cambiarTipoCriterio(pos, $event)" *ngIf="this.prioridades[pos].tipo_criterio === 'beneficio'">MAYOR MEJOR</button>
+                        <button (click)="cambiarTipoCriterio(pos, $event)" *ngIf="this.prioridades[pos].tipo_criterio !== 'beneficio'" class="criterio-coste">MENOR MEJOR</button>
+                      </div>
+                    </div>
+                    </div>
+                    
+                  </div>
+                  <!-- Botón de eliminar -->
+                     <div class="borra-prioridad">
+                    <button class="prioridad-accion" (click)="eliminar_prioridad(pos)">×</button>
+                      </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div *ngIf="this.apartado_seleccionado.toString() == 'Requisitos'" class="requisitos">
+        <div class="caja-prioridades">
+          <div class="menu-prioridades">
+            <p class="titulo">SELECCIONA CARACTERISTICAS</p>
+            <div class="scroll-elementos">
+              <div class="seccion-categoria">
+                <div class="categoria" *ngFor="let categoria of obtener_restricciones(); let pos = index">
+                  <div class="categoria-titulo"
+                    [ngClass]="{
+                      'categoria-esta-seleccionada': categoria_seleccionada === pos,
+                      'siguiente-de-categoria-esta-seleccionada': categoria_seleccionada + 1 === pos && categoria_seleccionada != -1
+                    }">
+                    {{ get_traduccion(categoria.nombre) }}
+                    <span class="icono" *ngIf="!categoria.add">
+                      <img src="./flecha-hacia-abajo.png" alt="Icono desplegable" class="flecha-icono" width="20px"
+                        (click)="seleccionar_categoria(pos)" />
+                    </span>
+                    <span class="icono" *ngIf="categoria.add">
+                      <p (click)="aniadir_requisito(categoria.nombre,categoria.tipo.toString())">+</p>
+                    </span>
+                  </div>
+
+                  <!-- Subcategorías -->
+                  <div *ngIf="categoria_seleccionada === pos && !categoria.add" class="categoria-contenido">
+                    <div *ngFor="let subcategoria of obtener_subrestricciones(categoria.nombre); let sub_pos = index">
+                      <div *ngIf="subcategoria.nombre !== 'type' && subcategoria.nombre !== 'add'" 
+                        class="subcategoria-titulo"
+                        [ngClass]="{
+                          'elemento': subcategoria_seleccionada === -1,
+                          'subcategoria-esta-seleccionada': subcategoria_seleccionada === sub_pos,
+                          'siguiente-de-subcategoria-esta-seleccionada': subcategoria_seleccionada + 1 === sub_pos && subcategoria_seleccionada != -1
+                        }">
+                        {{ get_traduccion(subcategoria.nombre) }} 
+                        <span class="icono" *ngIf="!subcategoria.add || obtener_subsubrestricciones(categoria.nombre, subcategoria.nombre).length > 0 ">
+                          <img src="./flecha-hacia-abajo.png" alt="Icono desplegable" class="flecha-icono" width="20"
+                            (click)="seleccionar_subcategoria(sub_pos)" />
+                        </span>
+                        <span class="icono" *ngIf="subcategoria.add">
+                          <p (click)="aniadir_requisito(subcategoria.nombre,subcategoria.tipo.toString())">+</p>
+                        </span>
+                      </div>
+
+                      <!-- Sub-subcategorías -->
+                      <div *ngIf="subcategoria_seleccionada === sub_pos && subcategoria.add" class="categoria-contenido">
+                        <div *ngFor="let elemento of obtener_subsubrestricciones(categoria.nombre, subcategoria.nombre); let sub_pos_2 = index">
+                          <div class="categoria-titulo" id="elemento" (click)="aniadir_requisito(elemento.nombre,elemento.tipo.toString())">
+                            {{ get_traduccion(elemento.nombre) }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prioridades-aniadidas">
+            <p class="titulo">FILTROS AÑADIDOS</p>
+            <div class="lista-requisitos">
+              <div class="lista-contenido">
+                <div class="requisito" *ngFor="let categoria of this.requisitos; let pos = index">
+                  <p>{{get_traduccion(categoria.nombre)}}</p>
+                  <div>
+                    <div class="selector">
+                      <ng-select *ngIf="categoria.tipo === 'Nominal'"
+                        [items]="obtener_opciones_requisito(categoria.nombre)"
+                        bindLabel="label"
+                        bindValue="value"
+                        class="selector-nominal"
+                        [placeholder]="this.obtener_valor_preseleccionado(pos)">
+                        <ng-template ng-option-tmp let-item="item" class="item">
+                          <div class="opcion" (click)="selecciona_opcion_nominal(item,pos)">
+                            <img [src]="'./' + categoria.nombre + '/' + item.replace('/', '') + '.png'" width="20">
+                            <p>{{ item }}</p>
+                          </div>
+                        </ng-template>
+                        
+                        <!-- Etiqueta de selección -->
+                        <ng-template ng-label-tmp let-item="item">
+                          <div class="opcion-seleccionada">
+                            <img [src]="'./' + categoria.nombre + '/' + item.replace('/', '') + '.png'" width="20">
+                            <p>{{ item }}</p>
+                          </div>
+                        </ng-template>
+
+                        <!-- Placeholder -->
+                        <ng-template ng-placeholder-tmp>
+                          <div class="opcion-seleccionada">
+                            <img *ngIf="obtener_valor_preseleccionado(pos) != 'Elige'" [src]="'./' + categoria.nombre + '/' + obtener_valor_preseleccionado(pos) + '.png'" width="20" height="10">
+                            <p>{{ obtener_valor_preseleccionado(pos) }}</p>
+                          </div>
+                        </ng-template>
+                      </ng-select>
+                    </div>
+                    <div *ngIf="categoria.tipo === 'Numero'" class="selector-numerico">
+                      <ng-select [items]="['mayor','menor','igual']"
+                        bindLabel="label"
+                        bindValue="value"
+                        class="selector-nominal"
+                        [placeholder]="this.obtener_valor_preseleccionado(pos)">
+                        <ng-template ng-option-tmp let-item="item" class="item">
+                          <div class="opcion" (click)="selecciona_opcion_numerica(item,pos)">
+                          <p>{{ item }}</p>
+                          </div>
+                        </ng-template>
+                        <ng-template ng-placeholder-tmp>
+                          <div class="opcion-seleccionada">
+                            <p>{{ obtener_valor_preseleccionado(pos) }}</p>
+                          </div>
+                        </ng-template>
+                      </ng-select>
+                      <input [id]="'input-numerico-' + pos" class="input-numerico" (input)="onInputChange($event,pos)">
+                    </div>
+                  </div>
+                  <button class="prioridad-accion" (click)="eliminar_requisito(pos)">×</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="modal-footer">
+  </div>
+</div>
