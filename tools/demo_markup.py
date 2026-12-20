@@ -42,6 +42,7 @@ def demo_markup(slug, lang):
             <details><summary>{t("Ajustar criterios", "Adjust criteria")}</summary><div data-weights></div></details>
             <button type="button" class="demo-button" data-squad-reset>{t("Restablecer", "Reset")}</button>
           </div><div><div class="squad-pitch" data-squad-pitch></div><p data-squad-status aria-live="polite"></p></div></div>
+          <p class="demo-note">{t("Cada posición da más importancia a ciertas cualidades. Por ejemplo, los reflejos pesan más para un portero y el remate para un delantero. Puedes ajustar el peso de cada grupo en «Ajustar criterios».", "Each position gives more weight to certain qualities. For example, reflexes matter more for a goalkeeper and finishing for a striker. Use «Adjust criteria» to change the weight of each group.")}</p>
           <details><summary>{t("Ver jugadores y atributos", "View players and attributes")}</summary><div class="table-scroll" data-roster></div></details>
           <details><summary>{t("Editar valoraciones de ejemplo", "Edit example ratings")}</summary>
             <label>{t("Jugador", "Player")} <select data-edit-player></select></label>

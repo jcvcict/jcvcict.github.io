@@ -11,6 +11,10 @@
 .project-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:25px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,#14221b,#101715)}
 .project-card .link{margin-top:auto;padding-top:8px}
 .project-card:has(a:hover){border-color:var(--lime)}
+.directory-picker{margin:22px 0;padding:12px 18px;border:1px solid var(--line);border-radius:12px}
+.directory-picker summary{cursor:pointer;color:var(--lime)}
+.directory-picker>div{display:grid;gap:8px;padding:12px 0}
+.directory-picker a{padding:7px 0}
 main.case{width:min(87%,1100px)}
 main.case>h1{font-size:clamp(38px,5.3vw,76px);margin:22px 0 10px}
 main.case>section:not(.project-demo){padding:25px 0;border-top:1px solid var(--line)}

@@ -2,7 +2,7 @@
 
 CASES = {
     "match-intelligence": (
-        ("Análisis de vídeo y seguimiento", "Video analysis and tracking"),
+        ("Seguimiento de jugadores", "Player tracking"),
         ("Match Intelligence · Proyecto de máster", "Match Intelligence · Master's project"),
         [
             ("Objetivo", "Objective",
@@ -36,7 +36,7 @@ CASES = {
              "The work led to a paper at the IDEAL 2025 conference."),
         ]),
     "citybrain": (
-        ("Integración de datos geográficos", "Geospatial data integration"),
+        ("Datos para mapas", "Data for maps"),
         ("CityBrain · Experiencia profesional en Innovasur", "CityBrain · Professional experience at Innovasur"),
         [
             ("Contexto", "Context",
@@ -50,7 +50,7 @@ CASES = {
              "Built an independent example that downloads province data, checks codes and coordinates, and exports it to a CSV file."),
         ]),
     "simulator": (
-        ("Simulación de decisiones", "Decision simulation"),
+        ("Simulador de partidos", "Match simulator"),
         ("Simulador de partidos · Proyecto de máster", "Match simulator · Master's project"),
         [
             ("Objetivo", "Objective",

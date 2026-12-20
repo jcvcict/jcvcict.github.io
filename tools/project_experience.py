@@ -3,14 +3,14 @@ from html import escape
 from pathlib import PurePosixPath
 
 PROJECTS = (
-    ("match-intelligence", "Análisis de vídeo y seguimiento", "Video analysis and tracking",
-     "Visión por computador y representación digital del campo.", "Computer vision and a digital representation of the pitch."),
+    ("match-intelligence", "Seguimiento de jugadores", "Player tracking",
+     "Convierte imágenes de un partido en un mapa para seguir a los jugadores.", "Turn match footage into a map to follow players."),
     ("fc-assistant", "Selección de plantillas", "Squad selection",
-     "Comparación de jugadores según posiciones, atributos y presupuesto.", "Compare players by position, attributes and budget."),
-    ("citybrain", "Integración de datos geográficos", "Geospatial data integration",
-     "Extracción y transformación de datos para una aplicación.", "Extract and transform data for an application."),
-    ("simulator", "Simulación de decisiones", "Decision simulation",
-     "Exploración de decisiones y movimiento en escenarios simulados.", "Explore decisions and movement in simulated scenarios."),
+     "Elige un equipo según las posiciones, las cualidades de cada jugador y el presupuesto.", "Choose a team based on positions, player qualities and budget."),
+    ("citybrain", "Datos para mapas", "Data for maps",
+     "Prepara información pública para consultarla en una aplicación de mapas.", "Prepare public information for use in a map application."),
+    ("simulator", "Simulador de partidos", "Match simulator",
+     "Prueba cómo se mueven y deciden los jugadores en distintas situaciones.", "Explore how players move and make decisions in different situations."),
 )
 
 
@@ -30,7 +30,7 @@ def navigation(root="", lang="es", home=False):
         f'<a href="{anchor("inicio")}" data-en="Home">{labels("Inicio", "Home")}</a>'
         '<details class="nav-projects"><summary data-en="Projects">'
         + labels("Proyectos", "Projects") + '</summary><div class="project-menu">'
-        f'<a href="{anchor("proyectos")}" data-en="All projects">{labels("Todos los proyectos", "All projects")}</a>'
+        f'<a href="{root}projects/{"en/" if en else ""}" data-en="All projects">{labels("Todos los proyectos", "All projects")}</a>'
         + items + '</div></details>'
         f'<a href="{anchor("investigacion")}" data-en="Research">{labels("Investigación", "Research")}</a>'
         f'<a href="{anchor("competencias")}" data-en="Skills">{labels("Competencias", "Skills")}</a>'
@@ -38,7 +38,7 @@ def navigation(root="", lang="es", home=False):
     )
 
 
-def catalogue(soup):
+def catalogue(soup, prefix="projects/", en=False):
     section = soup.select_one("#proyectos")
     section.clear()
     heading = soup.new_tag("h2")
@@ -57,18 +57,47 @@ def catalogue(soup):
         p = soup.new_tag("p", attrs={"data-en": description_en})
         p.string = description
         card.append(p)
-        link = soup.new_tag("a", href=f"projects/{slug}/", attrs={"class": "link", "data-en": "Explore project →"})
-        link.string = "Explorar proyecto →"
+        link = soup.new_tag("a", href=f"{prefix}{slug}/" + ("en/" if en else ""),
+                            attrs={"class": "link", "data-en": "Explore project →"})
+        link.string = "Explore project →" if en else "Explorar proyecto →"
         card.append(link)
         grid.append(card)
     section.append(grid)
 
 
+def project_directory(lang):
+    en = lang == "en"
+    title = "Projects" if en else "Proyectos"
+    intro = ("Choose a project to see what I built and try it yourself." if en else
+             "Elige un proyecto para conocer mi trabajo y probarlo.")
+    choose = "Choose a project" if en else "Elige un proyecto"
+    root = "../../" if en else "../"
+    links = "".join(
+        f'<a href="{root}projects/{slug}/{"en/" if en else ""}">{escape(eng if en else es)}</a>'
+        for slug, es, eng, _, _ in PROJECTS
+    )
+    cards = "".join(
+        f'<article class="project-card"><h2>{escape(eng if en else es)}</h2>'
+        f'<p>{escape(desc_en if en else desc)}</p>'
+        f'<a class="link" href="{root}projects/{slug}/{"en/" if en else ""}#demo">'
+        f'{"Open demo" if en else "Abrir demo"} →</a></article>'
+        for slug, es, eng, desc, desc_en in PROJECTS
+    )
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <title>{title} | Juan Carlos Vargas Camacho</title>
+      <meta name="description" content="{intro}"><link rel="stylesheet" href="{root}style.css">
+      <link rel="icon" href="{root}favicon.svg" type="image/svg+xml"></head>
+      <body><header></header><main id="main" class="wrap block case"><h1>{title}</h1><p>{intro}</p>
+      <details class="directory-picker"><summary>{choose}</summary><div>{links}</div></details>
+      <div class="project-grid">{cards}</div></main><footer class="wrap">© 2026 Juan Carlos Vargas Camacho</footer>
+      </body></html>"""
+
+
 def general_home(soup):
     catalogue(soup)
     old = soup.select_one("nav")
-    if not old.select_one(".nav-projects"):
-        old.replace_with(__import__("bs4").BeautifulSoup(navigation(home=True), "html.parser").nav)
+    old.replace_with(__import__("bs4").BeautifulSoup(navigation(home=True), "html.parser").nav)
     for selector in ("#demostraciones", "#featured-link", 'script[src="app.js"]', 'script[src="cinema.js"]',
                      'script[src="squad.js"]', 'script[src="clips-data.js"]'):
         for node in soup.select(selector):

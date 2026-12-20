@@ -5,7 +5,7 @@ import json
 import os
 import textwrap
 from home_copy import home_copy
-from project_experience import general_home, decorate_project_page
+from project_experience import general_home, decorate_project_page, project_directory
 from demo_markup import demo_markup
 
 ORIGIN = "https://jcvcict.github.io/"
@@ -254,6 +254,13 @@ def build():
     en.head.append(data)
     write("en/index.html", str(en))
     paths = ["", "en/"]
+    for lang in ("es", "en"):
+        path = "projects/" + ("en/" if lang == "en" else "")
+        alt = "projects/" + ("" if lang == "en" else "en/")
+        directory = BeautifulSoup(project_directory(lang), "html.parser")
+        seo(directory, path, alt)
+        write(path + "index.html", str(directory))
+        paths.append(path)
     for slug, (titles, subtitles, rows) in CASES.items():
         for i, lang in enumerate(("es", "en")):
             path = f"projects/{slug}/" + ("en/" if i else "")
@@ -276,6 +283,7 @@ def build():
                 extra += f'<p>{attribution} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>'
             if slug == "match-intelligence":
                 extra = f'<figure><video controls playsinline preload="none" poster="{root}media/editions/{lang}/twin.jpg" src="{root}media/editions/{lang}/twin.mp4"></video><figcaption>{("Vídeo y mapa 2D · Jaén–Zaragoza" if not i else "Video and 2D map · Jaén–Zaragoza")}</figcaption></figure>'
+                extra += '<p><a href="https://www.youtube.com/watch?v=9z6JFDtxhtU" rel="noopener noreferrer">' + ("Watch the video on YouTube" if i else "Ver el vídeo en YouTube") + '</a></p>'
                 heading = "Video evidence" if i else "Evidencias en vídeo"
                 links = "".join(f'<li><a href="{root}projects/match-intelligence/clips/{escape(c[0])}/'
                     + ("en/" if i else "") + f'">{escape(c[2+i])}</a></li>' for c in clips_data["clips"])
