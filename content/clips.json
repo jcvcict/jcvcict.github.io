@@ -41,7 +41,7 @@
       1,
       "Un giro de cámara",
       "A camera pan",
-      "SLAM · Simulación / Simulation",
+      "Simulación / Simulation",
       "Durante el barrido, hasta el punto de penalti se mueve en la pantalla. Lo uso como referencia para separar el giro de la cámara del desplazamiento de los jugadores.",
       "Even the penalty spot moves on screen during a pan. I use fixed pitch markings to separate camera motion from player movement."
     ],
@@ -140,7 +140,7 @@
       3,
       "Predecir la postura",
       "Predicting pose",
-      "SkillCorner · WP07",
+      "Postura estimada / Estimated pose",
       "Comparo mi predicción con dejar al jugador congelado en su última postura. Si congelarlo da menos error, el modelo pierde esa prueba. La referencia de SkillCorner también es una estimación.",
       "I compare my prediction with freezing the last visible pose. If freezing it gives a lower error, the model loses that test. The SkillCorner reference is itself an estimate."
     ]
@@ -223,8 +223,8 @@
     ],
     [
       3,
-      "Piloto WP07 · referencia de pose estimada",
-      "WP07 pilot · estimated pose reference"
+      "Piloto · referencia de postura estimada",
+      "Pilot · estimated pose reference"
     ]
   ]
 }

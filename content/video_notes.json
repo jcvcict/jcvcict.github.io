@@ -7,7 +7,7 @@
     "pitch": "Vista oblicua = Oblique view · Apoyos = Foot points",
     "fly": "Paneo = Pan · Zoom progresivo = Progressive zoom · Centro fijo = Fixed centre",
     "aerial": "Detrás de portería = Behind goal · Cenital = Top-down view",
-    "pan": "Mapa de SLAM = SLAM map · Vista cenital = Top-down view",
+    "pan": "Mapa reconstruido = Reconstructed map · Vista cenital = Top-down view",
     "trail": "Posiciones = Positions · Punto = Point · Pie aproximado = Approximate foot point",
     "cuts": "Corte a primer plano = Close-up cut · Sin ancla = No anchor",
     "light": "Estudio de partido = Match study",
@@ -18,7 +18,7 @@
     "sim": "Vista cenital = Top-down view · Equipo A / B = Team A / B",
     "boxes": "Posiciones 2D = 2D positions · Pie aproximado = Approximate foot point",
     "posefield": "Blanco = Motion · Verde = Torso · Cian = Head",
-    "pose": "Referencia = Reference · Última pose fija = Last pose held · Modelo WP07 = WP07 model",
+    "pose": "Referencia = Reference · Última pose fija = Last pose held · Modelo = Prediction model",
     "plantilla": "Media = Rating · Coste = Cost · Química = Chemistry"
   },
   "focus": {
@@ -162,8 +162,8 @@
       "Head orientation does not establish the exact direction of gaze."
     ],
     "pose": [
-      "Compara la referencia, la última postura y la predicción WP07.",
-      "Compare the reference, last observed pose and WP07 prediction.",
+      "Compara la referencia, la última postura y la postura predicha.",
+      "Compare the reference, last observed pose and predicted pose.",
       "La postura congelada sirve como referencia sencilla para medir el error.",
       "The frozen pose provides a simple baseline for measuring error.",
       "El piloto usa referencias estimadas y dos mitades del mismo partido.",

@@ -1,0 +1,66 @@
+"""Public project descriptions in Spanish and English."""
+
+CASES = {
+    "match-intelligence": (
+        ("Análisis de vídeo y seguimiento", "Video analysis and tracking"),
+        ("Match Intelligence · Proyecto de máster", "Match Intelligence · Master's project"),
+        [
+            ("Objetivo", "Objective",
+             "Relacionar el vídeo de un partido con un mapa del campo para revisar los movimientos de los jugadores durante los córneres.",
+             "Link match video to a pitch map to review player movement during corner kicks."),
+            ("Mi trabajo", "My work",
+             "Desarrollé herramientas para detectar jugadores, seguir sus movimientos y situarlos en el mapa. Sincronicé las vistas de vídeo y del campo.",
+             "Developed tools to detect players, track their movement and place them on a pitch map. Synchronized the video and pitch views."),
+            ("Predicción y evaluación", "Prediction and evaluation",
+             "Preparé datos de posiciones, entrené modelos para estimar movimientos futuros y evalué sus errores con partidos separados del entrenamiento.",
+             "Prepared position data, trained models to estimate future movement and evaluated their errors on matches held out from training."),
+            ("Alcance", "Scope",
+             "La precisión depende de las referencias visibles y de los cruces entre jugadores. El vídeo de ejemplo permite revisar estas limitaciones.",
+             "Accuracy depends on visible landmarks and player crossings. The example video illustrates these limitations."),
+        ]),
+    "fc-assistant": (
+        ("Selección de plantillas", "Squad selection"),
+        ("FC Assistant · Proyecto de grado", "FC Assistant · Undergraduate project"),
+        [
+            ("Objetivo", "Objective",
+             "Comparar jugadores y seleccionar una plantilla que se ajuste a las posiciones, el presupuesto y las preferencias del usuario.",
+             "Compare players and select a squad that fits positions, budget and user preferences."),
+            ("Mi trabajo", "My work",
+             "Desarrollé una aplicación web con una interfaz para configurar criterios y servicios para comparar candidatos y buscar combinaciones de jugadores.",
+             "Built a web application with an interface for setting criteria and services to compare candidates and search for player combinations."),
+            ("Demostración", "Demonstration",
+             "La demostración permite comparar uno o dos jugadores con precios y atributos de ejemplo. El proyecto completo incluye la búsqueda de una plantilla de once.",
+             "The demo compares one or two players using example prices and attributes. The full project also searches for a complete eleven-player squad."),
+            ("Publicación", "Publication",
+             "El trabajo dio lugar a una publicación en el congreso IDEAL 2025.",
+             "The work led to a paper at the IDEAL 2025 conference."),
+        ]),
+    "citybrain": (
+        ("Integración de datos geográficos", "Geospatial data integration"),
+        ("CityBrain · Experiencia profesional en Innovasur", "CityBrain · Professional experience at Innovasur"),
+        [
+            ("Contexto", "Context",
+             "CityBrain reúne información de distintas fuentes para facilitar su consulta.",
+             "CityBrain brings information from different sources together for easier access."),
+            ("Mi trabajo", "My work",
+             "Extraje datos geográficos públicos de la Junta de Andalucía y desarrollé procesos para transformarlos e incorporarlos a la aplicación. También trabajé con APIs para intercambiar datos.",
+             "Extracted public geospatial data from the Andalusian government and developed processes to transform and integrate it into the application. Also worked with APIs for data exchange."),
+            ("Ejemplo público", "Public example",
+             "Preparé un ejemplo independiente que descarga datos de provincias, comprueba sus códigos y coordenadas y los exporta a un archivo CSV.",
+             "Built an independent example that downloads province data, checks codes and coordinates, and exports it to a CSV file."),
+        ]),
+    "simulator": (
+        ("Simulación de decisiones", "Decision simulation"),
+        ("Simulador de partidos · Proyecto de máster", "Match simulator · Master's project"),
+        [
+            ("Objetivo", "Objective",
+             "Estudiar cómo cambia una decisión cuando varían las opciones disponibles en un escenario simulado.",
+             "Study how a decision changes when the available options vary in a simulated scenario."),
+            ("Mi trabajo", "My work",
+             "Construí un simulador en el que cada jugador observa su entorno, compara acciones y se mueve. Implementé reglas para elegir acciones y actualizar las posiciones.",
+             "Built a simulator in which each player observes the surroundings, compares actions and moves. Implemented rules for choosing actions and updating positions."),
+            ("Ejemplo", "Example",
+             "Comparé las decisiones de pasar o avanzar cuando un rival bloquea la línea de pase. El escenario ilustra el comportamiento de las reglas del simulador.",
+             "Compared passing and carrying decisions when an opponent blocks the passing lane. The scenario illustrates the simulator's rules."),
+        ]),
+}

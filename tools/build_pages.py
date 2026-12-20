@@ -95,43 +95,7 @@ def ensure_head(s):
                 head.append(node.extract())
         s.html.insert(0, head)
     return s
-CASES = {
-    "match-intelligence": (
-        ("Match Intelligence", "Match Intelligence"),
-        ("Reconstrucción de córneres desde vídeo", "Reconstructing corner kicks from video"),
-        [
-            ("Problema", "Problem", "Relacionar el vídeo de una cámara con las posiciones de los jugadores para revisar córneres. Los cruces, los zooms y las referencias ausentes limitan lo que se puede proyectar.", "Link footage from one camera to player positions to review corners. Crossings, zooms and missing landmarks limit what can be projected."),
-            ("Mi trabajo", "My work", "Desarrollé experimentos de calibración, detección, seguimiento y predicción. Separé las referencias del campo del movimiento de los jugadores y sincronicé las vistas por instante.", "I developed calibration, detection, tracking and prediction experiments. I separated pitch references from player motion and synchronised views by time."),
-            ("Predicción de posiciones", "Position prediction", "Preparé secuencias de posiciones y entrené un modelo para estimar la ubicación futura de los jugadores. Evalué sus predicciones en partidos separados del entrenamiento y las comparé con un método de referencia. El modelo entrenado redujo el error cuando los jugadores estaban ocultos; el método de referencia fue más preciso cuando eran visibles.", "I prepared position sequences and trained a model to estimate future player locations. I evaluated predictions on matches held out from training and compared them with a baseline. The trained model reduced error for hidden players; the baseline was more accurate for visible players."),
-            ("Predicción de postura", "Pose prediction", "Preparé un piloto con tres ejemplos de predicción de postura. La referencia es estimada y los datos proceden de dos partes del mismo partido. Los ejemplos son ilustrativos y carecen de validación externa.", "I prepared a pilot with three pose-prediction examples. The reference is estimated and the data comes from two halves of the same match. The examples are illustrative and lack external validation."),
-            ("Límites", "Limits", "Una trayectoria de balón en imagen admite varias alturas compatibles. Los IDs de pista no identifican personas. La simulación ofrece referencias conocidas y no valida por sí sola el rendimiento en retransmisiones.", "A ball path in the image can be compatible with several heights. Track IDs do not identify people. Simulation provides known references and does not by itself validate broadcast performance.")
-        ]),
-    "fc-assistant": (
-        ("FC Assistant", "FC Assistant"),
-        ("Selección de plantillas bajo restricciones", "Squad selection under constraints"),
-        [
-            ("Problema", "Problem", "Elegir un once implica equilibrar posiciones, presupuesto y química. El mejor candidato individual puede dejar poco margen para completar la plantilla.", "Selecting eleven players requires balancing positions, budget and chemistry. The strongest individual candidate may leave too little budget to complete the squad."),
-            ("Mi trabajo", "My work", "En el TFG implementé una interfaz Angular y servicios NestJS, con MongoDB y Redis. TOPSIS ordena candidatos según criterios ponderados. La colonia de hormigas y la búsqueda local exploran combinaciones de once.", "For my undergraduate project I implemented an Angular interface and NestJS services with MongoDB and Redis. TOPSIS ranks candidates using weighted criteria. Ant colony optimization and local search explore full lineups."),
-            ("Demo del porfolio", "Portfolio demo", "La demo usa siete jugadores con atributos y precios de ejemplo. Evalúa exhaustivamente siete opciones individuales o 21 parejas con referencias ideal y antiideal fijas. El presupuesto descarta opciones inviables. La demo no ejecuta la colonia de hormigas.", "The demo uses seven players with example attributes and prices. It exhaustively evaluates seven individual options or 21 pairs with fixed ideal and anti-ideal references. The budget excludes infeasible options. The demo does not run ant colony optimization."),
-            ("Publicación", "Publication", "Trabajo de congreso IDEAL 2025, LNCS 16239, pp. 483–495. La demostración ilustra el procedimiento. No establece superioridad estadística.", "IDEAL 2025 conference paper, LNCS 16239, pp. 483–495. The demonstration illustrates the procedure. It does not establish statistical superiority.")
-        ]),
-    "citybrain": (
-        ("CityBrain", "CityBrain"),
-        ("Integración de datos geográficos", "Geospatial data integration"),
-        [
-            ("Contexto", "Context", "En Innovasur participé en el desarrollo de CityBrain, un producto que integra información para su consulta.", "At Innovasur I contributed to CityBrain, a product that integrates information for querying."),
-            ("Mi aportación", "My contribution", "Extraje información pública de DERA, los Datos Espaciales de Referencia de Andalucía del IECA, mediante scraping web. Desarrollé procesos ETL para incorporarla a CityBrain y trabajé con servicios REST, Eclipse EDC y políticas ODRL para el intercambio de datos.", "I extracted public information from DERA, the Andalusian Spatial Reference Data from IECA, through web scraping. I developed ETL processes to integrate it into CityBrain and worked with REST services, Eclipse EDC and ODRL policies for data exchange."),
-            ("Alcance de la evidencia", "Evidence scope", "Esta descripción resume mi trabajo. Los datos y las interfaces internas del cliente no se publican aquí. No atribuyo a estas tareas métricas de rendimiento que no he documentado públicamente.", "This description summarises my work. Client data and internal interfaces are not published here. I do not attribute unpublished performance metrics to these tasks.")
-        ]),
-    "simulator": (
-        ("Simulador de partidos", "Match simulator"),
-        ("Decisiones de agentes en escenarios simulados", "Agent decisions in simulated scenarios"),
-        [
-            ("Problema", "Problem", "Estudiar cómo cambia una decisión cuando un rival cierra una línea de pase.", "Study how a decision changes when an opponent blocks a passing lane."),
-            ("Mi trabajo", "My work", "Construí un simulador basado en agentes en la asignatura de Entornos Virtuales y Simulación. Cada jugador observa su entorno, compara acciones mediante funciones de utilidad y actualiza su movimiento mediante integración numérica.", "I built an agent-based simulator for the Virtual Environments and Simulation course. Each player observes its surroundings, compares actions through utility functions and updates movement using numerical integration."),
-            ("Ejemplo y límite", "Example and limit", "Con una línea de pase libre, el agente puede valorar pasar frente a conducir. Si un rival la cierra, cambia la utilidad del pase. El escenario ilustra las reglas del simulador y no demuestra que reproduzcan decisiones de futbolistas reales.", "With an open passing lane, the agent can weigh passing against carrying. When an opponent closes it, the utility of passing changes. The scenario illustrates the simulator’s rules and does not establish that they reproduce real players’ decisions.")
-        ])
-}
+from project_copy import CASES
 
 def localise_home():
     s = ensure_head(BeautifulSoup(Path("index.html").read_text(encoding="utf-8"), "html.parser"))
@@ -181,7 +145,7 @@ def featured_home(s):
     html = """
     <section class="wrap block featured-demos" id="demostraciones">
       <h2 data-en="Featured demonstrations">Demostraciones destacadas</h2>
-      <p data-en="Explore the digital twin, player tracking and track continuity. Camera footage is blurred in these excerpts.">Explora el gemelo digital, el seguimiento de jugadores y la continuidad de las pistas. La imagen de cámara está difuminada en estos extractos.</p>
+      <p data-en="Explore the digital pitch view and how I track players through crossings. Camera footage is blurred in these excerpts.">Explora la representación digital del campo y cómo sigo a los jugadores cuando se cruzan. La imagen de cámara está difuminada en estos extractos.</p>
       <div class="featured-grid">
         <article class="featured-demo">
           <video controls playsinline preload="none" poster="media/featured/es/twin.jpg" src="media/featured/es/twin.mp4" aria-label="Gemelo digital" data-aria-en="Digital twin">
@@ -201,8 +165,8 @@ def featured_home(s):
           <video controls playsinline preload="none" poster="media/featured/es/identity.jpg" src="media/featured/es/identity.mp4" aria-label="Continuidad de las pistas" data-aria-en="Track continuity">
             <track kind="captions" srclang="es" label="Guía visual en español" src="media/featured/es/identity.vtt">
           </video>
-          <h3 data-en="Track continuity">Continuidad de las pistas</h3>
-          <p data-en="An association experiment examining crossings and possible track errors.">Experimento de asociación en cruces y posibles errores de pista.</p>
+          <h3 data-en="Tracking through crossings">Seguimiento en cruces</h3>
+          <p data-en="I examine whether a player's track continues correctly after crossing another player.">Compruebo si el seguimiento continúa correctamente cuando dos jugadores se cruzan.</p>
         </article>
       </div>
       <p><a class="link" href="https://www.youtube.com/watch?v=9z6JFDtxhtU" rel="noopener noreferrer" target="_blank" data-en="Watch on YouTube · Predicting football match results with AI · FC Assistant">Ver en YouTube · Predice resultados de partidos de fútbol con IA · FC Assistant</a></p>
@@ -329,9 +293,9 @@ def build():
             if slug == "citybrain":
                 extra = '<p><a href="https://www.innovasur.com/noticias/citybrain-primera-plataforma-smartcity-nocode/">' + ("Innovasur: CityBrain overview" if i else "Innovasur: información sobre CityBrain") + '</a></p>'
                 extra += '<p><a href="https://www.juntadeandalucia.es/datosabiertos/portal/dataset/datos-espaciales-de-referencia-andalucia-dera">' + ("DERA · Public data source" if i else "DERA · Fuente pública de datos") + '</a></p>'
-                heading = "Independent ETL example" if i else "Ejemplo independiente de ETL"
-                explanation = ("This example fetches the DERA province layer via WFS, validates codes and coordinates, and exports bounding boxes for eight provinces to CSV. It was prepared for this portfolio and uses no internal CityBrain code or data."
-                    if i else "Este ejemplo consulta la capa de provincias de DERA mediante WFS, valida códigos y coordenadas y exporta las envolventes de ocho provincias a CSV. Se preparó para el porfolio y utiliza datos públicos.")
+                heading = "Public data example" if i else "Ejemplo con datos públicos"
+                explanation = ("This independent example downloads province data, checks codes and coordinates, and exports the results to a CSV file. It uses public data."
+                    if i else "Este ejemplo independiente descarga datos de provincias, comprueba códigos y coordenadas y exporta los resultados a un archivo CSV. Utiliza datos públicos.")
                 extra += f'<section><h2>{heading}</h2><p>{explanation}</p><p><a href="{root}examples/dera/provincias.csv">CSV</a> · <a href="{root}examples/dera/provincias.py">Python</a> · <a href="{root}examples/dera/README.md">README</a></p></section>'
                 attribution = "Data derived from IECA, DERA. Bounding boxes and selected attributes." if i else "Datos derivados de IECA, DERA. Envolventes y atributos seleccionados."
                 extra += f'<p>{attribution} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>'
