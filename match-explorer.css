@@ -70,3 +70,14 @@
   .mx-scene-grid,.mx-lineup-grid,.mx-analysis-grid {grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:420px){.mx-roster-list {grid-template-columns:minmax(0,1fr)}}
+.mx-case-list,.mx-stage-list,.mx-live-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:1rem 0}
+.mx-case {display:grid;gap:6px;text-align:left;align-content:start;min-height:100px;padding:12px!important;cursor:pointer}
+.mx-case.active {border-color:#c2ff42!important;background:#243820!important}
+.mx-case small,.mx-case span,.mx-live-stats small {color:#b4c3b9;font-size:.78rem}
+.mx-stage-list>button,.mx-live-stats>div {display:grid;gap:4px;padding:10px;border:1px solid #ffffff25;border-radius:9px;text-align:left}
+.mx-stage-list b,.mx-live-stats strong {color:#c2ff42}
+.mx-stage-list span {font-size:.83rem}
+.mx-overlay-controls {display:flex;gap:10px;flex-wrap:wrap;font-size:.82rem;margin:.5rem 0}
+.mx-overlay-controls label {display:flex;align-items:center;gap:4px}
+.mx-overlay-controls [hidden] {display:none!important}
+@media(max-width:700px){.mx-case-list,.mx-stage-list,.mx-live-stats {grid-template-columns:repeat(2,minmax(0,1fr))}}
