@@ -23,7 +23,7 @@ python tools/build_designed_cvs.py
 python tools/build_pages.py
 ```
 
-Los textos de las fichas se editan en `tools/build_pages.py`. Los CV se editan en `tools/build_cvs.py`, `tools/cv_english.py` y `tools/build_designed_cvs.py`. Los Word y los PDF rellenables se guardan en la carpeta privada de documentos del usuario. La opción `--templates` permite indicar otra ubicación del ZIP.
+Los textos de las fichas se editan en `tools/build_pages.py`. Los textos de los CV en español e inglés se mantienen en `tools/cv_content.py`. Para generar los Word y PDF compatibles con ATS, ejecuta `python tools/build_cvs.py`. Después, `python tools/build_designed_cvs.py` genera los PDF con diseño y los formularios rellenables. Los Word y formularios se guardan en la carpeta privada de documentos del usuario. La opción `--templates` permite indicar otra ubicación del ZIP original.
 
 Para regenerar los vídeos, instala Pillow, OpenCV y FFmpeg con `libx264`. Si FFmpeg está en PATH, ejecuta
 

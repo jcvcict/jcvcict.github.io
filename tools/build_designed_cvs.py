@@ -14,112 +14,12 @@ import pymupdf as pdf
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = Path.home() / "Documents" / "Juan-Carlos-Vargas-CV-ATS"
 
-# Five applied skills per profile, with Spanish and English versions.
-SKILLS = {
-    "Datos": [
-        ("Preparación de datos", "Preparé ventanas de posiciones y separé partidos para entrenamiento y validación.", "Data preparation", "I prepared position windows and separated matches for training and validation."),
-        ("SQL Server", "Usé CTE, vistas y procedimientos almacenados para consultar registros.", "SQL Server", "I used CTEs, views and stored procedures to query records."),
-        ("PostgreSQL y TimescaleDB", "Consulté intervalos de trayectorias por instante de juego.", "PostgreSQL and TimescaleDB", "I queried trajectory intervals by match time."),
-        ("QGIS y datos espaciales", "Revisé capas geográficas y relaciones de proximidad.", "QGIS and spatial data", "I reviewed geographic layers and proximity relationships."),
-        ("Modelos y recuperación", "Usé WEKA para explorar, preprocesar, entrenar y evaluar. Conozco embeddings y RAG.", "Models and retrieval", "I used WEKA for exploration, preprocessing, training and evaluation. I know embeddings and RAG.")],
-    "IA": [
-        ("Preparación de secuencias", "Preparé ventanas temporales por partido y marqué la visibilidad.", "Sequence preparation", "I prepared temporal windows by match and marked visibility."),
-        ("Predicción de posición", "Comparé WorldCore e IMM a 1 s en jugadores visibles y ocultos.", "Position prediction", "I compared WorldCore and IMM at 1 s for visible and hidden players."),
-        ("Visión por computador", "Experimenté con detección, calibración y seguimiento de jugadores.", "Computer vision", "I experimented with detection, calibration and player tracking."),
-        ("Pose y evaluación", "El piloto WP07 usa referencias estimadas y una división dentro del mismo partido.", "Pose evaluation", "The WP07 pilot uses estimated references and a split within one match."),
-        ("WEKA y recuperación", "Trabajé con WEKA en exploración, preprocesamiento, entrenamiento y evaluación. Conozco RAG.", "WEKA and retrieval", "I used WEKA for exploration, preprocessing, training and evaluation. I know RAG.")],
-    "Decision": [
-        ("TOPSIS", "Ordené candidatos por rol con criterios ponderados en FC Assistant.", "TOPSIS", "I ranked candidates by role using weighted criteria in FC Assistant."),
-        ("Colonia de hormigas", "Exploré onces bajo restricciones de presupuesto y química.", "Ant colony optimization", "I explored lineups under budget and chemistry constraints."),
-        ("Búsqueda local", "Combiné búsqueda local y colonia de hormigas en el TFG.", "Local search", "I combined local search and ant colony optimization in my undergraduate project."),
-        ("Funciones de utilidad", "Comparé el pase y la conducción cuando se cerraba una línea de pase.", "Utility functions", "I compared passing and carrying when a passing lane closed."),
-        ("Simulación por agentes", "Separé la elección de acciones del movimiento de los agentes.", "Agent-based simulation", "I separated action selection from agent movement.")],
-    "Software": [
-        ("Angular y TypeScript", "Implementé la interfaz de FC Assistant para configurar criterios y consultar resultados.", "Angular and TypeScript", "I implemented the FC Assistant interface for configuring criteria and viewing results."),
-        ("NestJS y REST", "Desarrollé servicios para presupuesto y prioridades e integraciones REST.", "NestJS and REST", "I developed services for budget and priorities and REST integrations."),
-        ("MongoDB y Redis", "Usé MongoDB y Redis en FC Assistant.", "MongoDB and Redis", "I used MongoDB and Redis in FC Assistant."),
-        ("FastAPI y Celery", "Separé la API y las tareas de vídeo con Celery y RabbitMQ.", "FastAPI and Celery", "I separated the API and video tasks using Celery and RabbitMQ."),
-        ("Docker Compose y Gradle", "Coordiné servicios con Docker Compose y usé Gradle y Bash en el entorno de desarrollo.", "Docker Compose and Gradle", "I coordinated services with Docker Compose and used Gradle and Bash in development.")],
-    "Deporte": [
-        ("Vídeo y posiciones", "Sincronicé vídeo y trayectorias para revisar cruces de jugadores.", "Video and positions", "I synchronised video and trajectories to review player crossings."),
-        ("Calibración", "Usé referencias del campo para proyectar posiciones sobre un mapa 2D.", "Calibration", "I used pitch references to project positions onto a 2D map."),
-        ("Predicción temporal", "Comparé WorldCore e IMM por visibilidad a un segundo.", "Temporal prediction", "I compared WorldCore and IMM by visibility at one second."),
-        ("Selección de plantillas", "Apliqué TOPSIS y búsqueda de combinaciones bajo restricciones.", "Squad selection", "I applied TOPSIS and constrained combinatorial search."),
-        ("Simulación", "Comparé decisiones de pase y conducción con funciones de utilidad.", "Simulation", "I compared passing and carrying decisions using utility functions.")],
-}
-from build_cvs import PROFILES as ES_PROFILES
-from cv_english import PROFILES as EN_PROFILES
+from cv_content import PROFILES, designed_fields
 
-MATCH = {
-    "Datos": ("Preparación de series temporales", "Separé partidos de entrenamiento y validación y marqué la visibilidad de las posiciones.", "Comparé errores por horizonte y visibilidad. Las proyecciones dependen de la calibración.",
-              "Temporal data preparation", "I separated training and validation matches and marked position visibility.", "I compared errors by horizon and visibility. Projections depend on calibration."),
-    "IA": ("Predicción de posición a 1 s", "Entrené WorldCore causal con 116.188 episodios de 13 partidos. Validé en partidos separados.", "En ocultos: 3,55 m frente a 4,33 m de IMM. En visibles: 0,83 m frente a 0,65 m de IMM.",
-           "Position prediction at 1 s", "I trained causal WorldCore on 116,188 episodes from 13 matches, with separate validation matches.", "Hidden: 3.55 m versus 4.33 m for IMM. Visible: 0.83 m versus 0.65 m for IMM."),
-    "Decision": ("Decisiones bajo incertidumbre", "Separé la acción elegida por cada agente de su movimiento en el simulador.", "Comparé alternativas cuando un rival cerraba la línea de pase.",
-                 "Decisions under uncertainty", "I separated each agent's action choice from its movement in the simulator.", "I compared alternatives when an opponent closed the passing lane."),
-    "Software": ("Vídeo y procesamiento", "Separé la interfaz, la API FastAPI y las tareas de análisis de vídeo.", "Celery y RabbitMQ permiten ejecutar las tareas en segundo plano.",
-                 "Video processing", "I separated the interface, FastAPI service and video analysis tasks.", "Celery and RabbitMQ run tasks in the background."),
-    "Deporte": ("Análisis de córneres", "Relacioné vídeo, detecciones y proyecciones en un mapa 2D para revisar jugadas.", "En validación a 1 s, WorldCore obtuvo 3,55 m en ocultos frente a 4,33 m de IMM.",
-                "Corner kick analysis", "I linked video, detections and 2D projections to review plays.", "At 1 s on validation data, WorldCore achieved 3.55 m for hidden players versus 4.33 m for IMM."),
-}
+SKILLS = PROFILES
 
 def field_values(profile, lang):
-    en = lang == "en"
-    title, intro, _, tools = (EN_PROFILES if en else ES_PROFILES)[profile]
-    choose = lambda es, eng: eng if en else es
-    result = {
-        "p1_texto_1": "JUAN CARLOS\nVARGAS CAMACHO",
-        "p1_texto_2": title,
-        "p1_texto_3": intro,
-        "p1_texto_4": choose("Innovasur · Desarrollo de software", "Innovasur · Software Developer"),
-        "p1_texto_5": choose("Marzo–octubre 2025 · CityBrain · Jaén", "March–October 2025 · CityBrain · Jaén"),
-        "p1_texto_6": choose("Extraje datos de DERA por scraping y desarrollé ETL geoespaciales. Usé REST, Eclipse EDC y ODRL.",
-                             "I scraped DERA data and developed geospatial ETL. I used REST, Eclipse EDC and ODRL."),
-        "p1_texto_7": choose("Nter Tech Services · Prácticas Big Data", "Nter Tech Services · Big Data Intern"),
-        "p1_texto_8": choose("Ene–abr 2026 · Parcial, Jaén. Inicio con Spark y Hadoop.",
-                             "Jan–Apr 2026 · Part-time, Jaén. Introductory Spark and Hadoop tasks."),
-        "p1_texto_19": choose("Máster en Ingeniería Informática", "Master's in Computer Engineering"),
-        "p1_texto_20": choose("Universidad de Jaén · En curso", "University of Jaén · In progress"),
-        "p1_texto_21": choose("TFM sobre análisis de córneres mediante visión por computador.", "Thesis on corner kick analysis using computer vision."),
-        "p1_texto_22": choose("Grado en Ingeniería Informática", "Degree in Computer Engineering"),
-        "p1_texto_23": choose("Universidad de Jaén · Julio de 2025", "University of Jaén · July 2025"),
-        "p1_texto_24": choose("Especialidad en Sistemas de Información.", "Specialisation in Information Systems."),
-        "p1_texto_25": choose("TFG · Matrícula de Honor", "Undergraduate project · Honours"),
-        "p1_texto_26": "FC Assistant",
-        "p1_texto_27": choose("Publicación · IDEAL 2025", "Publication · IDEAL 2025"),
-        "p1_texto_28": choose("FC Assistant · Capítulo de congreso", "FC Assistant · Conference chapter"),
-        "p1_texto_29": choose("Autores", "Authors"),
-        "p1_texto_30": choose("J. C. Vargas-Camacho, F. J. Quesada-Real y Á. Labella.", "J. C. Vargas-Camacho, F. J. Quesada-Real and Á. Labella."),
-        "p1_texto_31": choose("Área", "Area"),
-        "p1_texto_32": choose("Ayuda a la decisión", "Decision support"),
-        "p1_texto_33": choose("Métodos y herramientas", "Methods and tools"),
-        "p1_texto_34": tools,
-        "p2_texto_1": choose("Proyectos e investigación", "Projects and research"),
-        "p2_texto_2": title,
-        "p2_texto_3": "JUAN CARLOS VARGAS CAMACHO",
-        "p2_texto_4": "Match Intelligence",
-        "p2_texto_5": choose("TFM  /  EN CURSO", "THESIS  /  IN PROGRESS"),
-        "p2_texto_6": choose("Vídeo y reconstrucción del terreno de juego", "Video and pitch reconstruction"),
-        "p2_texto_7": MATCH[profile][3 if en else 0],
-        "p2_texto_8": MATCH[profile][4 if en else 1],
-        "p2_texto_9": MATCH[profile][5 if en else 2],
-        "p2_texto_10": "FC Assistant",
-        "p2_texto_11": choose("TFG · Ayuda a la decisión", "Undergraduate project · Decision support"),
-        "p2_texto_12": choose("Usé TOPSIS para ordenar candidatos por rol y combiné colonia de hormigas y búsqueda local para explorar onces con restricciones de presupuesto y química.",
-                              "I used TOPSIS to rank candidates by role and combined ant colony optimization with local search to explore lineups under budget and chemistry constraints."),
-        "p2_texto_13": choose("Simulador de partidos", "Match simulator"),
-        "p2_texto_14": choose("Máster · Entornos virtuales y simulación", "Master's · Virtual environments and simulation"),
-        "p2_texto_15": choose("Modelé decisiones mediante funciones de utilidad y comparé el pase y la conducción cuando un rival cerraba la línea de pase.",
-                              "I modelled decisions with utility functions and compared passing and carrying when an opponent closed the passing lane."),
-        "p2_texto_16": choose("PUBLICACIÓN CIENTÍFICA   /   IDEAL 2025", "RESEARCH PUBLICATION   /   IDEAL 2025"),
-        "p2_texto_17": "FC Assistant. Enhancing Squad Selection in EA SPORTS FC Ultimate Team with an Intelligent Decision Support System.",
-        "p2_texto_18": choose("J. C. Vargas-Camacho, F. J. Quesada-Real y Á. Labella", "J. C. Vargas-Camacho, F. J. Quesada-Real and Á. Labella"),
-    }
-    for j, row in enumerate(SKILLS[profile]):
-        title, body = row[2:4] if en else row[0:2]
-        result[f"p1_texto_{9+2*j}"] = title
-        result[f"p1_texto_{10+2*j}"] = body
-    return result
+    return designed_fields(profile, lang)
 
 
 def fit_size(widget, value, bold):
@@ -150,7 +50,7 @@ def fit_size(widget, value, bold):
 def translate_labels(page):
     labels = {"EXPERIENCIA PROFESIONAL": "PROFESSIONAL EXPERIENCE",
               "COMPETENCIAS APLICADAS": "APPLIED SKILLS", "FORMACIÓN": "EDUCATION",
-              "MÉRITOS ACADÉMICOS": "ACADEMIC ACHIEVEMENTS",
+              "MÉRITOS ACADÉMICOS": "ACADEMIC HONOURS",
               "TECNOLOGÍA APLICADA": "APPLIED TECHNOLOGY"}
     spans = []
     for block in page.get_text("dict")["blocks"]:
@@ -167,13 +67,65 @@ def translate_labels(page):
         page.insert_text(span["origin"], text, fontsize=size, fontname="hebo", color=(1, 1, 1))
 
 
+def correct_website_label(page):
+    """Correct the spelling in the template while retaining the website link."""
+    for block in page.get_text("dict")["blocks"]:
+        for line in block.get("lines", []):
+            for span in line["spans"]:
+                if span["text"].startswith("Porfolio"):
+                    rect = pdf.Rect(span["bbox"])
+                    page.add_redact_annot(rect, fill=False)
+                    page.apply_redactions(images=0, graphics=0, text=0)
+                    page.insert_text(span["origin"], "Web · jcvcict.github.io",
+                                     fontsize=span["size"], fontname="hebo", color=(1, 1, 1))
+                    page.insert_link({"kind": pdf.LINK_URI, "from": rect,
+                                      "uri": "https://jcvcict.github.io/"})
+                    return
+
+
+def translate_photo_credit(page):
+    for block in page.get_text("dict")["blocks"]:
+        for line in block.get("lines", []):
+            for span in line["spans"]:
+                if span["text"].startswith("Real Jaén CF y SINBAD"):
+                    rect = pdf.Rect(span["bbox"])
+                    page.add_redact_annot(rect, fill=False)
+                    page.apply_redactions(images=0, graphics=0, text=0)
+                    page.insert_text(span["origin"], "Real Jaén CF and SINBAD² · UJA photo, July 2026",
+                                     fontsize=span["size"], fontname="hebo", color=(0, 0.34, 0.30))
+                    page.insert_link({"kind": pdf.LINK_URI, "from": rect,
+                                      "uri": "https://www.ujaen.es/servicios/otri/noticias/acuerdo-de-colaboracion-entre-el-real-jaen-y-el-grupo-de-investigacion-sinbad2-de-la-uja"})
+                    return
+
+
+def draw_data_diagram(page, lang):
+    """Illustrate the public DERA example in the template's visual style."""
+    navy = (0.07, 0.13, 0.23)
+    mint = (0.64, 0.88, 0.23)
+    white = (1, 1, 1)
+    page.draw_rect(pdf.Rect(30, 564, 243, 685), color=navy, fill=navy, overlay=True)
+    page.insert_text((42, 582), "DERA / ETL", fontsize=11, fontname="hebo", color=white)
+    page.insert_text((42, 596), "DATOS GEOGRÁFICOS" if lang == "es" else "GEOSPATIAL DATA",
+                     fontsize=6.5, fontname="helv", color=mint)
+    captions = ("Fuente", "Validación", "Exportación") if lang == "es" else ("Source", "Validate", "Export")
+    for (x, label), caption in zip(((42, "WFS"), (108, "ETL"), (174, "CSV")), captions):
+        page.draw_rect(pdf.Rect(x, 613, x + 56, 642), color=mint, fill=navy, width=0.7)
+        page.insert_text((x + 8, 632), label, fontsize=9, fontname="hebo", color=white)
+        page.insert_text((x + 3, 655), caption, fontsize=7, fontname="helv", color=white)
+    page.insert_text((42, 675), "IECA / ANDALUCIA", fontsize=6.5, fontname="helv", color=mint)
+
+
 def build(template, profile, lang):
     doc = pdf.open(stream=template, filetype="pdf")
     if lang == "en":
         translate_labels(doc[0])
+        translate_photo_credit(doc[1])
+    correct_website_label(doc[0])
+    if profile in ("Datos", "Software"):
+        draw_data_diagram(doc[1], lang)
     values = field_values(profile, lang)
     bold_names = {"p1_texto_1", "p1_texto_2", "p1_texto_4", "p1_texto_7",
-                  *(f"p1_texto_{n}" for n in range(9, 19, 2)),
+                  *(f"p1_texto_{n}" for n in range(10, 18, 2)),
                   "p1_texto_19", "p1_texto_22", "p1_texto_25", "p1_texto_27",
                   "p1_texto_29", "p1_texto_31", "p1_texto_33",
                   "p2_texto_1", "p2_texto_4", "p2_texto_7", "p2_texto_10", "p2_texto_13"}
@@ -193,16 +145,24 @@ def build(template, profile, lang):
             # Place both employers under the experience heading. The skill
             # rows start below the original applied-skills banner.
             positions = {
-                6: (33.5, 315, 332, 350), 7: (33.5, 351, 332, 366),
-                8: (33.5, 367, 332, 392), 9: (33.5, 421, 332, 437),
-                10: (33.5, 438, 332, 480), 11: (33.5, 489, 332, 505),
-                12: (33.5, 506, 332, 540), 13: (33.5, 552, 332, 568),
-                14: (33.5, 569, 332, 603), 15: (33.5, 615, 332, 631),
-                16: (33.5, 632, 332, 666), 17: (33.5, 678, 332, 694),
-                18: (33.5, 695, 332, 760),
+                6: (33.5, 310, 332, 325), 7: (33.5, 328, 332, 343),
+                8: (33.5, 344, 332, 358), 9: (33.5, 359, 332, 392),
+                10: (33.5, 421, 332, 438), 11: (33.5, 440, 332, 478),
+                12: (33.5, 500, 332, 517), 13: (33.5, 519, 332, 557),
+                14: (33.5, 579, 332, 596), 15: (33.5, 598, 332, 636),
+                16: (33.5, 658, 332, 675), 17: (33.5, 677, 332, 715),
+                18: (33.5, 735, 332, 760),
             }
-            if name.startswith("p1_texto_") and int(name.rsplit("_", 1)[1]) in positions:
-                widget.rect = pdf.Rect(positions[int(name.rsplit("_", 1)[1])])
+            if name.startswith("p1_texto_"):
+                number = int(name.rsplit("_", 1)[1])
+                if number in positions:
+                    widget.rect = pdf.Rect(positions[number])
+                if 4 <= number <= 18:
+                    widget.field_flags = 4096 if number in (6, 9, 11, 13, 15, 17, 18) else 0
+                    widget.text_fontsize = (12 if number in (4, 7) else
+                                            10.5 if number in (10, 12, 14, 16) else 9.5)
+                    widget.text_color = ((0.07, 0.13, 0.23) if number in (4, 6, 7, 9, 11, 13, 15, 17)
+                                         else (0, 0.34, 0.30))
             widget.text_font = "Helv"
             widget.text_fontsize = fit_size(widget, value, is_bold)
             widget.field_value = value
@@ -217,7 +177,14 @@ def build(template, profile, lang):
             seen.add(name)
     if seen != set(values):
         raise ValueError(f"Unexpected form fields: {seen ^ set(values)}")
-    title = (EN_PROFILES if lang == "en" else ES_PROFILES)[profile][0]
+    page = doc[1]
+    projects = (("match-intelligence", (264, 121, 561, 288)),
+                ("fc-assistant", (30, 421, 243, 541)),
+                ("citybrain" if profile in ("Datos", "Software") else "simulator", (30, 565, 243, 685)))
+    for project, rect in projects:
+        url = f"https://jcvcict.github.io/projects/{project}/" + ("en/" if lang == "en" else "")
+        page.insert_link({"kind": pdf.LINK_URI, "from": pdf.Rect(rect), "uri": url})
+    title = PROFILES[profile]["title"][int(lang == "en")]
     doc.set_metadata({"title": f"{title} | Juan Carlos Vargas Camacho",
                       "author": "Juan Carlos Vargas Camacho"})
     return doc

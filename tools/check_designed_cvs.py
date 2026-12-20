@@ -27,6 +27,8 @@ def main():
                     assert compact(page.get_text()) == compact(source.get_text()), (name, lang, page.number)
                     for widget in source.widgets() or []:
                         assert widget.field_value and source.rect.contains(widget.rect), (name, widget.field_name)
+                        assert compact(widget.field_value) in compact(source.get_text()), (
+                            name, lang, widget.field_name, "text clipped in PDF appearance")
                     assert len(page.get_links()) == len(source.get_links()), name
                 assert "Nter" in designed[0].get_text() and "DERA" in designed[0].get_text(), name
                 assert any("doi.org" in link.get("uri", "") for link in designed[1].get_links()), name
