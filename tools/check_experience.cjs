@@ -28,6 +28,13 @@ const executablePath=process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome
   await page.goto(base+'/projects/fc-assistant/',{waitUntil:'networkidle'});
   await page.locator('[data-squad-status]').getByText(/Coste total/).waitFor();
   assert.equal(await page.locator('.squad-player').count(),11);
+  assert.equal(await page.locator('.squad-player img').count(),11);
+  await page.locator('.squad-player').nth(1).click();
+  assert.equal(await page.locator('[data-player-profile] .attribute-bars>div').count(),12);
+  await page.locator('[data-budget-number]').fill('75');
+  await page.waitForTimeout(500);
+  assert.equal(await page.locator('[data-budget]').inputValue(),'75');
+  await page.locator('[data-squad-reset]').click();
   await page.locator('[data-formation]').selectOption('3-5-2');
   await page.locator('[data-style]').selectOption('attack');
   await page.locator('[data-squad-reset]').click();
@@ -37,6 +44,17 @@ const executablePath=process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome
   await page.locator('[data-edit-fields] input').first().dispatchEvent('change');
   assert.equal(await page.locator('.squad-player').count(),11);
   await page.screenshot({path:path.join(os.tmpdir(),'portfolio-squad-check.png')});
+  await page.locator('.private-import summary').click();
+  const roles=['GK','CB','CB','FB','FB','DM','CM','CM','W','ST','W'];
+  const privateData={format:'portfolio-fm-private-v1',players:roles.map((role,i)=>({
+    name:'Example '+i,roles:[role],cost:1,attrs:Array(12).fill(12),photo:null
+  }))};
+  await page.locator('[data-private-file]').setInputFiles({
+    name:'private.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(privateData))
+  });
+  await page.locator('[data-import-status]').getByText(/Datos privados cargados/).waitFor();
+  assert.equal(await page.locator('.squad-player').count(),11);
+  await page.locator('[data-use-sample]').click();
   await page.goto(base+'/projects/citybrain/',{waitUntil:'networkidle'});
   const before=await page.locator('[data-data-status]').textContent();
   await page.locator('[data-clean]').uncheck();

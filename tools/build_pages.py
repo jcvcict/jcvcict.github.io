@@ -285,9 +285,10 @@ def build():
                 extra = f'<figure><video controls playsinline preload="none" poster="{root}media/editions/{lang}/twin.jpg" src="{root}media/editions/{lang}/twin.mp4"></video><figcaption>{("Vídeo y mapa 2D · Jaén–Zaragoza" if not i else "Video and 2D map · Jaén–Zaragoza")}</figcaption></figure>'
                 extra += '<p><a href="https://www.youtube.com/watch?v=9z6JFDtxhtU" rel="noopener noreferrer">' + ("Watch the video on YouTube" if i else "Ver el vídeo en YouTube") + '</a></p>'
                 heading = "Video evidence" if i else "Evidencias en vídeo"
-                links = "".join(f'<li><a href="{root}projects/match-intelligence/clips/{escape(c[0])}/'
-                    + ("en/" if i else "") + f'">{escape(c[2+i])}</a></li>' for c in clips_data["clips"])
-                extra += f'<section><h2>{heading}</h2><ul>{links}</ul></section>'
+                links = "".join(f'<a class="video-card" href="{root}projects/match-intelligence/clips/{escape(c[0])}/'
+                    + ("en/" if i else "") + f'"><img loading="lazy" src="{root}media/{escape(c[0])}.jpg" alt="">'
+                    + f'<span>{escape(c[2+i])}</span></a>' for c in clips_data["clips"])
+                extra += f'<section><h2>{heading}</h2><div class="video-gallery">{links}</div></section>'
                 sources = "Data sources" if i else "Fuentes de datos"
                 extra += f'<section><h2>{sources}</h2><p><a href="https://github.com/spoho-datascience/idsse-data">IDSSE</a> · <a href="https://github.com/SkillCorner/opendata">SkillCorner Open Data</a></p></section>'
             home = root + ("en/" if i else "")
@@ -298,6 +299,18 @@ def build():
             if slug == "match-intelligence":
                 video_context(s, root, "twin", lang, video_timing)
                 seek_control(s, root, i, video_timing["intro_seconds"] + video_cues["twin"] + 0.25)
+                figure = s.figure
+                figure["class"] = ["match-preview"]
+                figure.video["poster"] = root + "media/twin.jpg"
+                heading = s.new_tag("h2")
+                heading.string = "Match footage and digital views" if i else "Vídeo del partido y vistas digitales"
+                figure.insert(0, heading)
+                guide = figure.find_next_sibling("section")
+                seek = s.select_one("[data-seek]")
+                demo = s.select_one("[data-demo]")
+                for node in (figure, seek, guide):
+                    if node:
+                        demo.insert_before(node.extract())
             icon = s.new_tag("link", rel="icon", href=root+"favicon.svg", type="image/svg+xml")
             s.head.append(icon)
             seo(s, path, alt)

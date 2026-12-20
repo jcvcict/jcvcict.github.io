@@ -34,21 +34,31 @@ def demo_markup(slug, lang):
     if slug == "fc-assistant":
         return f"""<section class="project-demo" id="demo" data-demo="squad">
           <h2>{t("Crea tu once", "Build your starting eleven")}</h2>
-          <p>{t("Selecciona una formación, un presupuesto y el estilo de juego. Compara jugadores con atributos de 1 a 20 inspirados en Football Manager. Las valoraciones y los precios son simulados.", "Choose a formation, budget and playing style. Compare players using 1–20 attributes inspired by Football Manager. Ratings and prices are simulated.")}</p>
+          <p>{t("Elige la formación, fija el presupuesto y ajusta las cualidades que buscas. Pulsa sobre un jugador para ver su ficha.", "Choose a formation, set a budget and adjust the qualities you want. Select a player to view their profile.")}</p>
+          <details class="private-import"><summary>{t("Cargar mis datos locales de FMInside", "Load my local FMInside data")}</summary>
+            <p>{t("Selecciona el archivo privado generado en tu ordenador. Se procesa solo en este navegador y no se envía al servidor.", "Select the private file generated on your computer. It is processed only in this browser and is never sent to the server.")}</p>
+            <label>{t("Archivo JSON privado", "Private JSON file")} <input type="file" accept=".json,application/json" data-private-file></label>
+            <button type="button" class="demo-button" data-use-sample>{t("Volver a los ejemplos públicos", "Return to public examples")}</button>
+            <p data-import-status aria-live="polite"></p>
+          </details>
           <div class="squad-layout"><div class="demo-controls squad-controls">
             <label>{t("Formación", "Formation")} <select data-formation><option>4-3-3</option><option>4-2-3-1</option><option>3-5-2</option></select></label>
             <label>{t("Estilo", "Style")} <select data-style><option value="balanced">{t("Equilibrado", "Balanced")}</option><option value="attack">{t("Ofensivo", "Attacking")}</option><option value="defence">{t("Defensivo", "Defensive")}</option><option value="possession">{t("Posesión", "Possession")}</option></select></label>
-            <label>{t("Presupuesto", "Budget")} <output data-budget-value>100 M</output><input data-budget type="range" min="35" max="200" value="100" step="1"></label>
+            <label>{t("Presupuesto (millones de €)", "Budget (€ millions)")} <input data-budget-number type="number" min="0" max="2000" step="1" value="100"><input data-budget type="range" min="0" max="500" value="100" step="1"></label>
             <details><summary>{t("Ajustar criterios", "Adjust criteria")}</summary><div data-weights></div></details>
             <button type="button" class="demo-button" data-squad-reset>{t("Restablecer", "Reset")}</button>
           </div><div><div class="squad-pitch" data-squad-pitch></div><p data-squad-status aria-live="polite"></p></div></div>
+          <div class="player-profile" data-player-profile></div>
           <p class="demo-note">{t("Cada posición da más importancia a ciertas cualidades. Por ejemplo, los reflejos pesan más para un portero y el remate para un delantero. Puedes ajustar el peso de cada grupo en «Ajustar criterios».", "Each position gives more weight to certain qualities. For example, reflexes matter more for a goalkeeper and finishing for a striker. Use «Adjust criteria» to change the weight of each group.")}</p>
-          <details><summary>{t("Ver jugadores y atributos", "View players and attributes")}</summary><div class="table-scroll" data-roster></div></details>
+          <details><summary>{t("Ver jugadores y atributos", "View players and attributes")}</summary>
+            <label>{t("Buscar jugador", "Search players")} <input type="search" data-roster-search></label>
+            <div class="table-scroll" data-roster></div></details>
           <details><summary>{t("Editar valoraciones de ejemplo", "Edit example ratings")}</summary>
             <label>{t("Jugador", "Player")} <select data-edit-player></select></label>
             <div class="attribute-grid" data-edit-fields></div>
           </details>
-          <p class="demo-note">{t("Los nombres identifican jugadores reales. Los atributos y precios son ejemplos creados para esta demostración y no proceden de la base oficial de Football Manager.", "Names identify real players. Attributes and prices are illustrative values created for this demo and do not come from the official Football Manager database.")}</p>
+          <p class="demo-note" data-data-note>{t("Las fotos públicas proceden de Wikimedia Commons. Los atributos y precios iniciales son ejemplos simulados.", "Public photos come from Wikimedia Commons. Initial attributes and prices are simulated examples.")}</p>
+          <details><summary>{t("Créditos de las fotos públicas", "Public photo credits")}</summary><div data-photo-credits class="photo-credits"></div></details>
         </section>"""
     if slug == "citybrain":
         return f"""<section class="project-demo" id="demo" data-demo="data">

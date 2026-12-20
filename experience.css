@@ -39,9 +39,30 @@ main.case>section:not(.project-demo) h2{font-size:clamp(23px,2.4vw,36px);margin:
 .squad-pitch{position:relative;min-height:420px;aspect-ratio:1.35;border:2px solid #b9dcb980;border-radius:12px;background:repeating-linear-gradient(90deg,#23583b 0 10%,#286744 10% 20%);overflow:hidden}
 .squad-pitch:before{content:'';position:absolute;inset:5%;border:1px solid #ffffff80}
 .squad-pitch:after{content:'';position:absolute;left:50%;top:5%;bottom:5%;border-left:1px solid #ffffff80}
-.squad-player{position:absolute;z-index:1;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;max-width:22%;font-size:clamp(10px,1.1vw,14px);line-height:1.15;color:white;text-shadow:0 1px 3px #000}
-.squad-player b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#c0ff49;color:#12200d;text-shadow:none;font-size:12px;border:2px solid #fff}
-.squad-player span{background:#102418d9;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}
+.squad-player{position:absolute;z-index:1;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;width:21%;padding:0;border:0;background:none;color:white;cursor:pointer;font:inherit;line-height:1.1}
+.player-face,.profile-photo{display:grid;place-items:center;overflow:hidden;background:#1a3426;color:#c0ff49;border:2px solid #d5f4bc}
+.player-face{width:clamp(30px,4vw,52px);height:clamp(30px,4vw,52px);border-radius:50%}
+.player-face img,.profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.squad-player>span:not(.player-face){background:#102418eb;border-radius:4px;padding:3px 4px;font-size:clamp(9px,1vw,13px);overflow-wrap:anywhere}
+.squad-player small{color:#d5f4bc;background:#102418dc;border-radius:3px;padding:2px 4px;font-size:10px}
+.squad-player[aria-pressed=true] .player-face,.squad-player:hover .player-face{border-color:var(--lime);box-shadow:0 0 0 2px #c0ff4970}
+.player-profile{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:20px;margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#17231c}
+.profile-photo{width:100%;aspect-ratio:1;border-radius:12px}
+.player-profile h3{margin:0 0 5px}
+.attribute-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px 14px;margin:12px 0}
+.attribute-bars>div{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:12px}
+.attribute-bars i{grid-column:1/-1;height:4px;border-radius:3px;background:linear-gradient(to right,var(--lime) var(--value),#ffffff22 var(--value))}
+.private-import{margin:12px 0 20px}
+.private-import input{max-width:100%}
+[data-budget-number],[data-roster-search]{background:#19251f;color:#f4faf2;border:1px solid #ffffff35;border-radius:7px;padding:8px;max-width:100%}
+.photo-credits{font-size:13px;overflow-wrap:anywhere}
+.match-preview video{display:block;width:100%;height:auto;border-radius:12px;background:#101917}
+.match-preview h2{margin-bottom:12px}
+.video-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:15px}
+.video-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:10px;text-decoration:none}
+.video-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.video-card span{padding:10px 12px;color:#e3ece5}
+.video-card:hover{border-color:var(--lime)}
 .table-scroll{overflow:auto}
 .project-demo table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
 .project-demo th,.project-demo td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
@@ -62,5 +83,8 @@ main.case>section:not(.project-demo) h2{font-size:clamp(23px,2.4vw,36px);margin:
   .project-grid,.squad-layout{grid-template-columns:minmax(0,1fr)}
   .project-card{padding:18px}
   .squad-pitch{width:100%;min-height:340px;aspect-ratio:auto}
+  .player-face{width:28px;height:28px}
+  .squad-player small{font-size:8px;padding:1px 2px}
+  .player-profile{grid-template-columns:75px minmax(0,1fr);gap:10px}
   main.case{width:90%}
 }
